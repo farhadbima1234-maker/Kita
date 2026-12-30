@@ -1,0 +1,2747 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kita</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter & Playfair Display untuk kesan romantis & elegan -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              serif: ["Playfair Display", "serif"],
+            },
+            colors: {
+              night: {
+                950: "#1a0d06",
+                900: "#2b1609",
+                800: "#47230e",
+              },
+              warmgold: {
+                300: "#ffedd5",
+                400: "#fb923c",
+                500: "#ea580c",
+              },
+              roseaccent: {
+                400: "#fdba74",
+                500: "#f97316",
+              },
+              slate: {
+                100: "#fff7ed",
+                200: "#ffedd5",
+                300: "#fed7aa",
+                400: "#fdba74",
+                500: "#fb923c",
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      body {
+        background-color: #1a0d06;
+        background-image:
+          radial-gradient(
+            ellipse at 82% 18%,
+            rgba(251, 146, 60, 0.18),
+            transparent 34%
+          ),
+          radial-gradient(
+            ellipse at 12% 72%,
+            rgba(234, 88, 12, 0.14),
+            transparent 38%
+          ),
+          linear-gradient(
+            180deg,
+            rgba(26, 13, 6, 0.68),
+            rgba(69, 29, 8, 0.56) 42%,
+            rgba(20, 9, 4, 0.86)
+          ),
+          url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1920&q=85");
+        background-position: center;
+        background-size: cover;
+        background-attachment: fixed;
+      }
+      #countdown-gate {
+        background-color: #1a0d06;
+        background-image:
+          linear-gradient(
+            180deg,
+            rgba(26, 13, 6, 0.58),
+            rgba(26, 13, 6, 0.68) 55%,
+            rgba(26, 13, 6, 0.82)
+          ),
+          url("Background1.jpeg");
+        background-position: center 53%;
+        background-size: cover;
+        background-repeat: no-repeat;
+      }
+      body.welcome-background-active {
+        background-image:
+          linear-gradient(180deg, rgba(5, 8, 18, 0.22), rgba(5, 8, 18, 0.42)),
+          url("Backgroundke2.jpg");
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+      }
+
+      /* Animasi Kereta Berjalan 3D di Atas Rel */
+      .train-car {
+        position: absolute;
+        z-index: 20;
+        width: 38px;
+        height: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+        transform: translate(-50%, -50%);
+        transform-style: preserve-3d;
+        pointer-events: none;
+        transition: opacity 0.25s ease;
+      }
+      /* Efek bodi 3D (atap + sisi + bayangan bawah) */
+      .train-car::before {
+        content: "";
+        position: absolute;
+        inset: 2px;
+        border-radius: 4px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.28) 0%,
+          rgba(255, 255, 255, 0) 45%,
+          rgba(0, 0, 0, 0.35) 100%
+        );
+        pointer-events: none;
+      }
+      .train-car::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 6px;
+        box-shadow:
+          0 7px 10px rgba(0, 0, 0, 0.55),
+          0 0 12px rgba(251, 146, 60, 0.38);
+        z-index: -1;
+      }
+      .train-car.locomotive {
+        width: 46px;
+        height: 26px;
+        background: linear-gradient(
+          180deg,
+          #ffedd5 0%,
+          #fb923c 45%,
+          #c2410c 100%
+        );
+        border: 1.5px solid #fff7ed;
+        z-index: 20;
+      }
+      /* Sorot lampu depan lokomotif 3D */
+      .train-headlight {
+        position: absolute;
+        right: -14px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 18px;
+        height: 16px;
+        background: radial-gradient(
+          circle at left,
+          rgba(254, 240, 138, 0.9),
+          rgba(254, 240, 138, 0) 75%
+        );
+        pointer-events: none;
+      }
+      /* Cerobong & asap lokomotif */
+      .train-smoke {
+        position: absolute;
+        left: 10px;
+        top: -4px;
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.65);
+        animation: smoke-puff 1.2s ease-out infinite;
+      }
+      @keyframes smoke-puff {
+        0% {
+          transform: translate(0, 0) scale(0.5);
+          opacity: 0.75;
+        }
+        100% {
+          transform: translate(-18px, -16px) scale(2.1);
+          opacity: 0;
+        }
+      }
+      .train-car.wagon {
+        background: linear-gradient(
+          180deg,
+          #78350f 0%,
+          #47230e 50%,
+          #2b1609 100%
+        );
+        border: 1.5px solid #fb923c;
+        z-index: 20;
+      }
+      .train-car.wagon.has-photo {
+        background-size: cover;
+        background-position: center;
+        box-shadow: inset 0 0 0 100px rgba(43, 22, 9, 0.3);
+      }
+      .station-item.station-collected {
+        opacity: 0;
+        transform: scale(0.7);
+        pointer-events: none;
+      }
+      /* Jendela gerbong menyala */
+      .train-windows {
+        display: flex;
+        gap: 3px;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        z-index: 2;
+      }
+      .train-windows span {
+        width: 6px;
+        height: 7px;
+        border-radius: 1.5px;
+        background: linear-gradient(180deg, #ffedd5, #f97316);
+        box-shadow: 0 0 4px rgba(251, 146, 60, 0.85);
+      }
+      /* Roda samping 3D kecil */
+      .train-wheels {
+        position: absolute;
+        bottom: -3px;
+        left: 6px;
+        right: 6px;
+        display: flex;
+        justify-content: space-between;
+        pointer-events: none;
+      }
+      .train-wheels span {
+        width: 7px;
+        height: 3px;
+        border-radius: 2px;
+        background: #2b1609;
+        border: 1px solid #fdba74;
+      }
+
+      /* Responsif ukuran kereta di HP & Tablet */
+      @media (max-width: 767px) {
+        .train-car {
+          width: 28px;
+          height: 17px;
+        }
+        .train-car.locomotive {
+          width: 34px;
+          height: 20px;
+        }
+        .train-windows span {
+          width: 4px;
+          height: 5px;
+        }
+        .train-headlight {
+          right: -10px;
+          width: 12px;
+          height: 12px;
+        }
+      }
+      @media (min-width: 768px) and (max-width: 1023px) {
+        .train-car {
+          width: 34px;
+          height: 20px;
+        }
+        .train-car.locomotive {
+          width: 40px;
+          height: 23px;
+        }
+      }
+
+      /* Animasi denyut lampu stasiun */
+      @keyframes station-pulse {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(251, 146, 60, 0.5);
+        }
+        50% {
+          box-shadow: 0 0 0 10px rgba(251, 146, 60, 0);
+        }
+      }
+      .station-badge-pulse {
+        animation: station-pulse 2.2s infinite;
+      }
+
+      /* Animasi Bangunan Stasiun 3D (2026 & 2027) */
+      .station-3d-wrap {
+        perspective: 700px;
+      }
+      .station-3d {
+        position: relative;
+        width: 240px;
+        transform: rotateX(8deg);
+        transform-style: preserve-3d;
+        transition: transform 0.35s ease;
+      }
+      .station-3d:hover {
+        transform: rotateX(2deg) translateY(-4px);
+      }
+      .station-roof {
+        position: relative;
+        height: 28px;
+        border-radius: 10px 10px 3px 3px;
+        transform: skewX(-12deg) translateZ(10px);
+        box-shadow: 0 8px 14px rgba(0, 0, 0, 0.45);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .station-roof-2026 {
+        background: linear-gradient(
+          180deg,
+          #ffedd5 0%,
+          #fb923c 55%,
+          #c2410c 100%
+        );
+        border: 1.5px solid #fff7ed;
+      }
+      .station-roof-2027 {
+        background: linear-gradient(
+          180deg,
+          #fed7aa 0%,
+          #f97316 55%,
+          #9a3412 100%
+        );
+        border: 1.5px solid #ffedd5;
+      }
+      .station-clock {
+        position: absolute;
+        top: -18px;
+        width: 30px;
+        height: 30px;
+        border-radius: 999px;
+        background: #2b1609;
+        border: 2.5px solid #ffedd5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        transform: skewX(12deg);
+      }
+      .station-body {
+        position: relative;
+        margin: 0 12px;
+        padding: 12px 14px 10px;
+        background: linear-gradient(180deg, #47230e 0%, #2b1609 100%);
+        border-left: 2px solid rgba(255, 255, 255, 0.16);
+        border-right: 2px solid rgba(255, 255, 255, 0.16);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        box-shadow: inset 0 6px 12px rgba(0, 0, 0, 0.45);
+      }
+      .station-sign {
+        padding: 2px 10px;
+        border-radius: 6px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        background: #1a0d06;
+        border: 1px solid rgba(251, 146, 60, 0.65);
+        color: #ffedd5;
+      }
+      .station-doors {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+      }
+      .station-pillar {
+        width: 6px;
+        height: 28px;
+        border-radius: 2px;
+        background: linear-gradient(180deg, #fdba74, #7c2d12);
+      }
+      .station-arch {
+        width: 44px;
+        height: 30px;
+        border-radius: 22px 22px 2px 2px;
+        background: linear-gradient(
+          180deg,
+          rgba(251, 146, 60, 0.38),
+          rgba(43, 22, 9, 0.95)
+        );
+        border: 1.5px solid rgba(251, 146, 60, 0.68);
+      }
+      .station-arch-2027 {
+        background: linear-gradient(
+          180deg,
+          rgba(249, 115, 22, 0.4),
+          rgba(43, 22, 9, 0.95)
+        );
+        border-color: rgba(249, 115, 22, 0.72);
+      }
+      .station-platform {
+        height: 12px;
+        border-radius: 4px;
+        background: linear-gradient(180deg, #9a3412 0%, #47230e 100%);
+        border-top: 2px solid #fdba74;
+        box-shadow: 0 10px 18px rgba(0, 0, 0, 0.6);
+      }
+      .destination-popup {
+        border: 1px solid rgba(251, 146, 60, 0.5);
+        border-radius: 28px;
+        background:
+          radial-gradient(
+            ellipse at top,
+            rgba(251, 146, 60, 0.18),
+            transparent 50%
+          ),
+          linear-gradient(145deg, rgba(71, 35, 14, 0.98), rgba(26, 13, 6, 0.98));
+        box-shadow:
+          0 28px 80px rgba(0, 0, 0, 0.65),
+          0 0 44px rgba(251, 146, 60, 0.2);
+        opacity: 0;
+        transform: perspective(900px) rotateX(-12deg) translateY(28px)
+          scale(0.82);
+      }
+      #photo-popup {
+        width: min(92vw, 42rem);
+        max-width: none;
+        max-height: 90dvh;
+        margin: auto;
+        padding: 1rem;
+        overscroll-behavior: contain;
+      }
+      #photo-popup-image-frame {
+        position: relative;
+        display: grid;
+        width: 100%;
+        height: min(52vh, 30rem);
+        min-height: 10rem;
+        place-items: center;
+        overflow: hidden;
+        border-radius: 1rem;
+        background: #1a0d06;
+      }
+      #photo-popup-image {
+        grid-area: 1 / 1;
+        display: block;
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        min-height: 0;
+        object-fit: contain;
+        opacity: 0;
+        transition: opacity 180ms ease;
+      }
+      #photo-popup-image-frame[data-image-state="ready"] #photo-popup-image {
+        opacity: 1;
+      }
+      #photo-popup-image-loading,
+      #photo-popup-image-error {
+        grid-area: 1 / 1;
+        z-index: 1;
+        text-align: center;
+      }
+      #photo-popup-image-loading {
+        display: none;
+        color: #fed7aa;
+      }
+      #photo-popup-image-frame[data-image-state="loading"]
+        #photo-popup-image-loading {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+      #photo-popup-image-error {
+        display: none;
+        color: #fecaca;
+      }
+      #photo-popup-image-frame[data-image-state="error"]
+        #photo-popup-image-error {
+        display: block;
+      }
+      @media (max-width: 639px) {
+        #photo-popup {
+          width: calc(100vw - 1rem);
+          max-height: 90dvh;
+          padding: 0.875rem;
+        }
+        #photo-popup-image-frame {
+          height: min(45dvh, 26rem);
+          min-height: 9rem;
+        }
+      }
+      @media (min-width: 640px) {
+        #photo-popup {
+          padding: 1.25rem;
+        }
+      }
+      .destination-popup.is-revealed {
+        animation: chapter-popup-reveal 0.9s cubic-bezier(0.2, 0.8, 0.2, 1)
+          forwards;
+      }
+      #station-end-2027.arrival-complete::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        color: #fde68a;
+        font-size: 4rem;
+        pointer-events: none;
+        animation: station-arrival-flash 0.9s ease-out forwards;
+      }
+      #station-end-2027.arrival-complete #station-building-2027 {
+        animation: station-enter-portal 0.85s cubic-bezier(0.3, 0.1, 0.7, 0.9)
+          forwards;
+      }
+      @keyframes station-enter-portal {
+        0% {
+          opacity: 1;
+          transform: perspective(700px) rotateX(8deg) scale(1);
+          filter: brightness(1);
+        }
+        45% {
+          opacity: 0.85;
+          transform: perspective(700px) rotateX(22deg) rotateY(35deg)
+            scale(0.82);
+          filter: brightness(1.8);
+        }
+        100% {
+          opacity: 0;
+          transform: perspective(700px) rotateX(45deg) rotateY(110deg)
+            scale(0.15);
+          filter: brightness(2.6);
+        }
+      }
+      @keyframes station-arrival-flash {
+        0% {
+          opacity: 0;
+          transform: translate(-50%, -50%) scale(0.2) rotate(0);
+        }
+        35% {
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(1.8) rotate(90deg);
+        }
+        100% {
+          opacity: 0;
+          transform: translate(-50%, -50%) scale(3.2) rotate(180deg);
+        }
+      }
+      @keyframes chapter-popup-reveal {
+        0% {
+          opacity: 0;
+          transform: perspective(900px) rotateX(-12deg) translateY(28px)
+            scale(0.82);
+        }
+        70% {
+          opacity: 1;
+          transform: perspective(900px) rotateX(3deg) translateY(-4px)
+            scale(1.02);
+        }
+        100% {
+          opacity: 1;
+          transform: perspective(900px) rotateX(0) translateY(0) scale(1);
+        }
+      }
+
+      /* Canvas Kembang Api di Latar Belakang */
+      #fireworks-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* Animasi Pergantian Tahun 2026 -> 2027 */
+      .year-slot {
+        position: relative;
+        display: inline-block;
+        width: 0.65em;
+        height: 1.15em;
+        overflow: hidden;
+        vertical-align: bottom;
+      }
+      .year-digit {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        transition:
+          transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1),
+          opacity 0.6s ease;
+      }
+      .year-digit.digit-6 {
+        transform: translateY(0%);
+        opacity: 1;
+      }
+      .year-digit.digit-7 {
+        transform: translateY(100%);
+        opacity: 0;
+      }
+      .year-slot.year-switched .digit-6 {
+        transform: translateY(-100%);
+        opacity: 0;
+      }
+      .year-slot.year-switched .digit-7 {
+        transform: translateY(0%);
+        opacity: 1;
+      }
+
+      /* =====================================================
+           ANIMASI STICKMAN ROMANTIS (Ekspresi & Gerakan Hidup)
+           ===================================================== */
+      @keyframes stickman-bob {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-2.5px);
+        }
+      }
+      @keyframes floating-heart {
+        0%,
+        100% {
+          transform: translateY(0) scale(0.95);
+          opacity: 0.7;
+        }
+        50% {
+          transform: translateY(-5px) scale(1.18);
+          opacity: 1;
+        }
+      }
+      @keyframes stickman-wave {
+        0%,
+        100% {
+          transform: rotate(0deg);
+        }
+        50% {
+          transform: rotate(-22deg);
+        }
+      }
+      @keyframes flower-sway {
+        0%,
+        100% {
+          transform: rotate(-4deg);
+        }
+        50% {
+          transform: rotate(6deg);
+        }
+      }
+      @keyframes camera-flash {
+        0%,
+        70%,
+        100% {
+          opacity: 0;
+          transform: scale(0.4);
+        }
+        78% {
+          opacity: 1;
+          transform: scale(1.4);
+        }
+        86% {
+          opacity: 0;
+          transform: scale(0.8);
+        }
+      }
+      @keyframes candle-flicker {
+        0%,
+        100% {
+          transform: scaleY(1) scaleX(1);
+          opacity: 0.9;
+        }
+        50% {
+          transform: scaleY(1.25) scaleX(0.9);
+          opacity: 1;
+        }
+      }
+      @keyframes steam-rise {
+        0% {
+          transform: translateY(0);
+          opacity: 0.75;
+        }
+        100% {
+          transform: translateY(-7px);
+          opacity: 0;
+        }
+      }
+      @keyframes laugh-bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        25% {
+          transform: translateY(-2px);
+        }
+        75% {
+          transform: translateY(1px);
+        }
+      }
+      @keyframes shake-lock {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        20%,
+        60% {
+          transform: translateX(-5px) rotate(-4deg);
+        }
+        40%,
+        80% {
+          transform: translateX(5px) rotate(4deg);
+        }
+      }
+      .stickman-bob {
+        animation: stickman-bob 2.6s ease-in-out infinite;
+        transform-origin: center bottom;
+      }
+      .floating-heart {
+        animation: floating-heart 1.9s ease-in-out infinite;
+        transform-origin: center;
+      }
+      .stickman-wave {
+        animation: stickman-wave 1.1s ease-in-out infinite;
+        transform-origin: 48px 38px;
+      }
+      .flower-sway {
+        animation: flower-sway 2.2s ease-in-out infinite;
+        transform-origin: 36px 46px;
+      }
+      .camera-flash {
+        animation: camera-flash 2.8s ease-in-out infinite;
+        transform-origin: 50px 36px;
+      }
+      .candle-flicker {
+        animation: candle-flicker 0.9s ease-in-out infinite;
+        transform-origin: 36px 41px;
+      }
+      .steam-rise {
+        animation: steam-rise 1.8s ease-out infinite;
+      }
+      .laugh-bounce {
+        animation: laugh-bounce 0.9s ease-in-out infinite;
+      }
+      .shake-lock {
+        animation: shake-lock 0.45s ease-in-out;
+      }
+      .activity-scene {
+        position: absolute;
+        width: 136px;
+        height: 108px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform: translate(-50%, -50%);
+        perspective: 700px;
+        pointer-events: none;
+        z-index: 5;
+      }
+      .activity-scene svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        transform: perspective(700px) rotateX(8deg) rotateY(-8deg);
+        transform-style: preserve-3d;
+        filter: drop-shadow(0 5px 2px rgba(0, 0, 0, 0.5))
+          drop-shadow(0 0 8px rgba(251, 146, 60, 0.3));
+      }
+      .activity-scene .activity-pair {
+        animation: activity-pair-bob 2.6s ease-in-out infinite;
+      }
+      .activity-scene .activity-gesture {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: activity-gesture-sway 1.8s ease-in-out infinite alternate;
+      }
+      .activity-scene .argument-away {
+        transform-box: fill-box;
+        transform-origin: 55% 78%;
+        animation: argument-turn-away 3s ease-in-out infinite;
+      }
+      .activity-scene .argument-plead {
+        transform-box: fill-box;
+        transform-origin: 20% 85%;
+        animation: argument-lean-in 2.4s ease-in-out infinite;
+      }
+      .activity-scene .argument-offer {
+        transform-box: fill-box;
+        transform-origin: 100% 0;
+        animation: activity-gesture-sway 1.6s ease-in-out infinite alternate;
+      }
+      @keyframes activity-pair-bob {
+        0%,
+        100% {
+          translate: 0 0;
+        }
+        50% {
+          translate: 0 -3px;
+        }
+      }
+      @keyframes activity-gesture-sway {
+        from {
+          rotate: -4deg;
+        }
+        to {
+          rotate: 5deg;
+        }
+      }
+      @keyframes argument-turn-away {
+        0%,
+        100% {
+          rotate: 0deg;
+        }
+        50% {
+          rotate: -4deg;
+        }
+      }
+      @keyframes argument-lean-in {
+        0%,
+        100% {
+          translate: 0 0;
+        }
+        50% {
+          translate: -2px -1px;
+        }
+      }
+      @media (max-width: 767px) {
+        .activity-scene {
+          width: 74px;
+          height: 68px;
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="text-slate-100 antialiased overflow-x-hidden selection:bg-warmgold-400/30 selection:text-warmgold-300"
+  >
+    <!-- Canvas Kembang Api (Latar Belakang) -->
+    <canvas id="fireworks-canvas"></canvas>
+
+    <!-- Toast Notification (Pengganti alert()) -->
+    <div
+      id="toast"
+      class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] px-5 py-3 rounded-full bg-night-800/95 border border-warmgold-400/40 text-sm text-warmgold-300 shadow-2xl opacity-0 pointer-events-none transition-all duration-300 backdrop-blur-md"
+    >
+      Pesan disalin!
+    </div>
+
+    <!-- Musik latar -->
+    <audio id="bg-music" loop preload="none">
+      <source src="Senja.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- ========================================================= -->
+    <!-- 1. GERBANG COUNTDOWN MENUJU 2027                          -->
+    <!-- ========================================================= -->
+    <section
+      id="countdown-gate"
+      class="fixed inset-0 z-40 flex flex-col items-center justify-center px-6 text-center transition-opacity duration-700"
+    >
+      <p
+        class="text-warmgold-300 tracking-[0.25em] uppercase text-xs sm:text-sm mb-3"
+      >
+        Terkunci Hingga Tengah Malam
+      </p>
+      <h1
+        class="font-serif text-3xl sm:text-5xl md:text-6xl font-bold text-white mb-4"
+      >
+        Menuju Tahun Baru <span class="text-warmgold-400">2027</span>
+      </h1>
+      <p class="text-slate-400 max-w-md text-sm sm:text-base mb-10">
+        Menunggu dengan sabar ya princesku.....
+      </p>
+
+      <!-- Kotak Countdown -->
+      <div class="grid grid-cols-4 gap-3 sm:gap-5 max-w-lg w-full mb-10">
+        <div
+          class="bg-white/5 border border-white/10 rounded-2xl p-3 sm:p-5 backdrop-blur-md"
+        >
+          <div
+            id="cd-days"
+            class="font-serif text-2xl sm:text-4xl font-bold text-warmgold-300"
+          >
+            00
+          </div>
+          <div
+            class="text-[10px] sm:text-xs text-slate-400 uppercase tracking-wider mt-1"
+          >
+            Hari
+          </div>
+        </div>
+        <div
+          class="bg-white/5 border border-white/10 rounded-2xl p-3 sm:p-5 backdrop-blur-md"
+        >
+          <div
+            id="cd-hours"
+            class="font-serif text-2xl sm:text-4xl font-bold text-warmgold-300"
+          >
+            00
+          </div>
+          <div
+            class="text-[10px] sm:text-xs text-slate-400 uppercase tracking-wider mt-1"
+          >
+            Jam
+          </div>
+        </div>
+        <div
+          class="bg-white/5 border border-white/10 rounded-2xl p-3 sm:p-5 backdrop-blur-md"
+        >
+          <div
+            id="cd-minutes"
+            class="font-serif text-2xl sm:text-4xl font-bold text-warmgold-300"
+          >
+            00
+          </div>
+          <div
+            class="text-[10px] sm:text-xs text-slate-400 uppercase tracking-wider mt-1"
+          >
+            Menit
+          </div>
+        </div>
+        <div
+          class="bg-white/5 border border-white/10 rounded-2xl p-3 sm:p-5 backdrop-blur-md"
+        >
+          <div
+            id="cd-seconds"
+            class="font-serif text-2xl sm:text-4xl font-bold text-warmgold-300"
+          >
+            00
+          </div>
+          <div
+            class="text-[10px] sm:text-xs text-slate-400 uppercase tracking-wider mt-1"
+          >
+            Detik
+          </div>
+        </div>
+      </div>
+
+      <button
+        id="btn-open-after-countdown"
+        type="button"
+        disabled
+        title="Tombol aktif setelah hitung mundur selesai"
+        class="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs sm:text-sm text-warmgold-300 transition-all active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
+      >
+        (Buka Sekarang)
+      </button>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 2. OVERLAY WELCOME BURST (Animasi 2026 -> 2027)           -->
+    <!-- ========================================================= -->
+    <div
+      id="welcome-burst"
+      class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-transparent px-6 text-center transition-opacity duration-700"
+    >
+      <div class="max-w-xl">
+        <p
+          class="text-warmgold-300 tracking-[0.25em] uppercase text-xs sm:text-sm mb-3"
+        >
+          01 Januari 2027
+        </p>
+
+        <!-- Efek Pergantian Tahun 2026 -> 2027 -->
+        <div
+          class="font-serif text-6xl sm:text-8xl font-bold text-white tracking-wider mb-4 select-none flex items-center justify-center"
+        >
+          <span>202</span>
+          <span id="year-flip-slot" class="year-slot text-warmgold-400">
+            <span class="year-digit digit-6">6</span>
+            <span class="year-digit digit-7">7</span>
+          </span>
+        </div>
+
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-white mb-4">
+          Happy New Year, Sayangkuu!!
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base mb-8">
+          Terima kasih sudah menemani hidup aku di tahun ini dan tahun
+          sebelumnya yaaa. Ayo, aku ajak kamu Flashback kisah kita di tahun ini
+          dan tahun-tahun sebelumnya, sambil naik kereta pemandu.
+        </p>
+        <button
+          id="btn-enter-journey"
+          class="px-8 py-3.5 rounded-full bg-gradient-to-r from-warmgold-400 to-amber-500 text-night-950 font-semibold text-sm sm:text-base shadow-lg shadow-warmgold-500/30 hover:brightness-110 transition-all active:scale-95"
+        >
+          Mulai Perjalanan →
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 3. KONTEN UTAMA (Terbuka setelah Countdown Selesai)       -->
+    <!-- ========================================================= -->
+    <main id="main-content" class="hidden relative z-10 min-h-screen">
+      <!-- Sticky Top Bar: Progres Stasiun & Audio -->
+      <header
+        class="fixed top-0 inset-x-0 z-30 border-b border-orange-200/15 bg-night-950/80 shadow-lg shadow-black/10 backdrop-blur-md"
+      >
+        <div
+          class="max-w-6xl mx-auto flex h-16 items-center justify-end px-4 sm:px-6"
+        >
+          <div class="flex items-center gap-2">
+            <button
+              id="btn-toggle-train"
+              type="button"
+              class="inline-flex min-h-10 items-center gap-2 rounded-full border border-orange-200/30 bg-orange-500/15 px-3 sm:px-4 text-xs sm:text-sm font-semibold text-orange-100 shadow-sm transition hover:border-orange-200/50 hover:bg-orange-500/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70"
+            >
+              <span
+                id="train-toggle-icon"
+                class="text-sm text-orange-300"
+                aria-hidden="true"
+                >▶</span
+              >
+              <span id="train-toggle-label">Jalankan Kereta</span>
+            </button>
+            <button
+              id="btn-audio-toggle"
+              class="flex h-10 w-10 items-center justify-center rounded-full border border-orange-200/30 bg-orange-500/15 text-orange-100 shadow-sm transition hover:border-orange-200/50 hover:bg-orange-500/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-300 active:scale-[0.98]"
+              type="button"
+              aria-label="Putar musik"
+              title="Putar musik"
+            >
+              <svg
+                class="h-5 w-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M11 5 6 9H3v6h3l5 4V5Z"
+                  fill="currentColor"
+                  stroke="none"
+                />
+                <path
+                  id="audio-waves"
+                  d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"
+                />
+                <path
+                  id="audio-muted"
+                  d="m16 9 5 6m0-6-5 6"
+                  style="display: none"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Hero Section -->
+      <section class="pt-32 pb-20 px-6 text-center max-w-3xl mx-auto">
+        <p
+          class="text-warmgold-400 text-xs sm:text-sm uppercase tracking-[0.25em] mb-4"
+        >
+          Ayo naik kereta dan flashback kisah kita di tahun kemarin
+        </p>
+        <h2
+          class="font-serif text-3xl sm:text-5xl font-bold text-white leading-tight mb-5"
+        >
+          Ada 15 Pemberhentian Stasiun
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base max-w-xl mx-auto">
+          Duduk yang nyaman ya sayang. Kereta pemandu akan menyusuri 15 stasiun
+          kenangan. Jangan lupa klik tombol
+          <span class="font-semibold text-warmgold-300">Jalankan Kereta</span>
+          untuk memulai perjalanan!
+        </p>
+      </section>
+
+      <!-- Container Jalur Kereta Api Zig-Zag (1 Baris 3 Foto) -->
+      <section
+        id="journey-section"
+        class="relative max-w-6xl mx-auto px-4 sm:px-6 pb-24"
+      >
+        <!-- Stasiun Awal: Stasiun 2026 (Bangunan 3D) -->
+        <div
+          id="station-start-2026"
+          class="station-3d-wrap relative z-10 mt-12 flex items-center justify-center mb-10"
+        >
+          <div class="station-3d station-badge-pulse rounded-2xl">
+            <div class="station-roof station-roof-2026">
+              <div class="station-clock">🕛</div>
+            </div>
+            <div class="station-body">
+              <span class="station-sign">Keberangkatan</span>
+              <p class="font-serif text-xl font-bold text-white leading-none">
+                Stasiun 2026
+              </p>
+              <div class="station-doors">
+                <span class="station-pillar"></span>
+                <span class="station-arch"></span>
+                <span class="station-pillar"></span>
+              </div>
+            </div>
+            <div class="station-platform"></div>
+          </div>
+        </div>
+
+        <!-- Wrapper Rel SVG & Grid Foto -->
+        <div id="track-wrapper" class="relative py-4">
+          <!-- SVG Jalur Rel (Digambar dinamis lewat JS sesuai sketsa) -->
+          <svg
+            id="zigzag-track-svg"
+            class="absolute inset-0 w-full h-full pointer-events-none z-0 overflow-visible"
+          ></svg>
+          <div
+            id="activity-scenes"
+            class="pointer-events-none absolute inset-0 z-[5]"
+            aria-hidden="true"
+          ></div>
+          <!-- Lokomotif; gerbong ditambahkan saat kereta mencapai setiap foto -->
+          <div
+            id="train-car-0"
+            class="train-car locomotive"
+            title="Lokomotif 3D"
+          >
+            <div class="train-smoke"></div>
+            <div class="train-windows"><span></span><span></span></div>
+            <div class="train-headlight"></div>
+            <div class="train-wheels"><span></span><span></span></div>
+          </div>
+
+          <!-- Grid 15 Bingkai Foto (HP: 1 kolom, Tablet: 2 kolom, Desktop: 3 kolom) -->
+          <div
+            id="frames-container"
+            class="relative z-10 grid grid-cols-1 justify-items-center md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16 md:gap-y-20"
+          >
+            <!-- Di-render otomatis lewat JavaScript -->
+          </div>
+        </div>
+
+        <dialog
+          id="photo-popup"
+          aria-labelledby="photo-popup-title"
+          aria-describedby="photo-popup-caption"
+          class="max-h-[90vh] overflow-y-auto rounded-3xl border border-white/15 bg-night-900 text-white shadow-2xl backdrop:bg-night-950/80"
+        >
+          <button
+            id="close-photo-popup"
+            type="button"
+            class="absolute right-4 top-4 z-10 rounded-full bg-night-950/80 px-3 py-2 text-sm text-white"
+            aria-label="Tutup foto"
+          >
+            ✕
+          </button>
+          <div
+            id="photo-popup-image-frame"
+            data-image-state="loading"
+            class="mb-4"
+          >
+            <img id="photo-popup-image" alt="" decoding="async" />
+            <p id="photo-popup-image-loading" role="status" aria-live="polite">
+              <span
+                class="h-4 w-4 animate-spin rounded-full border-2 border-warmgold-300 border-t-transparent"
+                aria-hidden="true"
+              ></span>
+              Memuat foto…
+            </p>
+            <p id="photo-popup-image-error" role="alert">
+              Foto ini tidak dapat dimuat.
+            </p>
+          </div>
+          <p
+            id="photo-popup-date"
+            class="mt-4 text-xs uppercase tracking-widest text-warmgold-300"
+          ></p>
+          <h3
+            id="photo-popup-title"
+            class="mt-2 font-serif text-2xl font-bold"
+          ></h3>
+          <p id="photo-popup-caption" class="mt-2 text-sm text-slate-300"></p>
+        </dialog>
+
+        <!-- Stasiun Akhir: Stasiun 2027 (Bangunan 3D) -->
+        <div
+          id="station-end-2027"
+          class="station-3d-wrap relative z-30 flex flex-col items-center justify-center mt-14"
+        >
+          <div
+            id="station-building-2027"
+            class="station-3d station-badge-pulse rounded-2xl"
+          >
+            <div class="station-roof station-roof-2027">
+              <div class="station-clock" style="border-color: #fdba74">🎆</div>
+            </div>
+            <div class="station-body">
+              <span
+                class="station-sign"
+                style="border-color: rgba(249, 115, 22, 0.7); color: #fdba74"
+                >Tujuan Akhir</span
+              >
+              <p class="font-serif text-xl font-bold text-white leading-none">
+                Stasiun 2027
+              </p>
+              <div class="station-doors">
+                <span class="station-pillar"></span>
+                <span class="station-arch station-arch-2027"></span>
+                <span class="station-pillar"></span>
+              </div>
+            </div>
+            <div class="station-platform"></div>
+          </div>
+          <section
+            id="locked-chapter-2027"
+            class="destination-popup hidden w-full max-w-xl mx-auto px-6 pb-8 pt-6 text-center"
+          >
+            <div
+              class="relative inline-flex items-center justify-center w-12 h-12 rounded-full bg-warmgold-400/15 border border-warmgold-400/40 text-warmgold-300 mb-6"
+            >
+              <span>🔒</span>
+            </div>
+            <h3
+              class="font-serif text-2xl sm:text-4xl font-bold text-white mb-3"
+            >
+              Bab Selanjutnya: 2027
+            </h3>
+            <p
+              class="text-slate-400 text-sm sm:text-base mb-8 max-w-lg mx-auto"
+            >
+              Bingkai ini masih terkunci karena foto dan ceritanya baru akan
+              kita buat bersama di tahun 2027 nanti.
+            </p>
+
+            <div
+              id="locked-frame"
+              class="group cursor-pointer max-w-sm mx-auto bg-gradient-to-b from-night-800/90 to-night-900 border-2 border-dashed border-warmgold-400/40 rounded-3xl p-5 sm:p-6 shadow-2xl transition-all hover:border-warmgold-400/80"
+            >
+              <div
+                class="aspect-[4/3] w-full rounded-2xl bg-night-950/80 border border-white/10 flex flex-col items-center justify-center p-6 mb-5"
+              >
+                <svg
+                  id="lock-icon-svg"
+                  class="w-16 h-16 text-warmgold-400/80 mb-3 transition-transform"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                  ></path>
+                </svg>
+                <span
+                  class="text-xs uppercase tracking-widest text-warmgold-300/80 font-semibold"
+                  >Terkunci • 2027</span
+                >
+              </div>
+              <p id="locked-caption" class="text-sm text-slate-300 italic">
+                "Klik bingkai ini untuk melihat petunjuk kecil..."
+              </p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- 5. EPILOGUE & TOMBOL BALASAN                              -->
+      <!-- ========================================================= -->
+      <footer
+        class="border-t border-white/10 bg-night-900/50 py-16 px-6 text-center"
+      >
+        <div class="max-w-xl mx-auto">
+          <p class="font-serif text-xl sm:text-2xl text-white mb-3">
+            Terima kasih sudah menjadi rumah terbaik di tahun ini dan tahun
+            sebelumnya.
+          </p>
+          <p class="text-slate-400 text-sm mb-8">
+            Kalau kamu sudah selesai naik kereta kenangan ini, kirimkan balasan
+            singkatmu ya!
+          </p>
+
+          <div
+            class="flex flex-col sm:flex-row items-center justify-center gap-3"
+          >
+            <!-- Tombol Kirim via WhatsApp (Ganti nomor 6281234567890 dengan nomormu) -->
+            <a
+              id="btn-reply-wa"
+              href="https://wa.me/6281615600457?text=Selamat%20Tahun%20Baru%202027%20juga%20sayang!%20Aku%20sudah%20lihat%20semua%2015%20stasiun%20kenangan%20kita.%20%E2%9D%A4%EF%B8%8F"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto px-6 py-3 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm transition-all shadow-lg shadow-emerald-500/20 active:scale-95"
+            >
+              💬 Balas via WhatsApp
+            </a>
+            <!-- Tombol Salin Pesan -->
+            <button
+              id="btn-copy-reply"
+              class="w-full sm:w-auto px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 font-medium text-sm transition-all active:scale-95"
+            >
+              📋 Salin Pesan Balasan
+            </button>
+          </div>
+
+          <p class="text-xs text-slate-500 mt-12">Muhammad Fathi Farhad.</p>
+        </div>
+      </footer>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT LOGIC                                          -->
+    <!-- ========================================================= -->
+    <script>
+      /* =====================================================
+           1. DATA 15 BINGKAI FOTO 2026 (Ganti sesuai fotomu)
+           ===================================================== */
+      const JOURNEY_DATA = [
+        {
+          date: "",
+          title: "Makan Ice Cream di momoyo",
+          caption:
+            "Dulu waktu kita awal pacaran, di sini tempat favorit kita, buat nugas, buat nongkrong, bahkan waktu pertama kali ngerayain ulang tahun ku kita di sini dan waktu ngerayain anniversery juga hehehe. Waktu pertama kali kita ke sini namanya bukan momoyo, terus tiba tiba sekarang tokonya berubah jadi momoyo xixixixi",
+          image: "Foto/F1.jpeg",
+          pose: "holdhands",
+        },
+        {
+          date: "",
+          title: "Kepantai Bareng",
+          caption:
+            "Ini foto pas waktu kita double date kepantai bareng, sialnya ternyata kita terlewat 1 spot yang bagus yang naik ke bukit itu, dulu sebenernya aku mau ngajak kamu ke spot itu, tapi ternyata kita terlewat, tapi gapapa lah yang penting kita bisa main air bareng dan foto bareng juga hehehe.",
+          image: "Foto/F2.jpeg",
+          pose: "dinner",
+        },
+        {
+          date: "",
+          title: "Foto box bareng",
+          caption:
+            "Ini foto box kedua kita setelah yang di surabaya, seru sih ebooo, di situ kamu cantik bangett, aku kira waktu itu ngeliatnya ke arah tv gede itu, jadinya ekspresiku selalu jelek, padahal harusnya ngeliat ke arah kamera supaya expresinya baguss, tapi gapapa lah yang penting kita bisa foto bareng dan bisa jadi kenangan kita berdua.",
+          image: "Foto/F3.jpeg",
+          pose: "flower",
+        },
+        {
+          date: " ",
+          title: "Makan Bebek deket UM",
+          caption:
+            "Jujur di foto ini kamu lucu bangett sayangg, dulu waktu makan bebek aku kepedesan bangett, tapi jujur bebeknya di sana enakk, dagingnya lembut, jadi pengen deh makan lagi bareng kamu.",
+          image: "Foto/F4.jpeg",
+          pose: "camera",
+        },
+        {
+          date: "",
+          title: "Semarang With You",
+          caption:
+            "Ini perjalanan terjauh kita selama kita pacaran, aku seneng banget bisa ke semarang bareng kamu, ngunjungi kota-kota yang sebelumnya ngga pernah aku kunjungi bareng kamu, next time kita ke kota apaa yaa sayang?? aku tunggu kota selanjutnya xixixi.",
+          image: "Foto/F5.jpeg",
+          pose: "laugh",
+        },
+        {
+          date: " ",
+          title: "Nyeblak With Ebo",
+          caption:
+            "Di sini kita nyeblak sambil makan degan jelly, ebo masih inget ngga?? kamu udah berminggun minggu pengen makan degan jelly akhirnya kesampaian di sini, seblaknya juga enak banget sih di sini.",
+          image: "Foto/F6.jpeg",
+          pose: "kite",
+        },
+        {
+          date: "",
+          title: "Ikut seminar DPR",
+          caption:
+            "Ini seminar paling worth ith selama hidupku sih eboo xixixi, dapet duit sama bingkisan, kapan kapan kalau ada lagi jangan luap ajak aku yaaa, meskipun kondisinya kita berdua di sana udah laper banget dan pengen pulang, untungnya masih sabar.",
+          image: "Foto/F7.jpeg",
+          pose: "picnic",
+        },
+        {
+          date: " ",
+          title: "Makan marugame",
+          caption:
+            "Kayaknya ini salah satu foto favorite kamu dehh, soalnya di foto ini kita lagi makan makanan favorit ebooo yang enakk, kapan kitaa ke sana lagi ebooo?? tapi aku lebih suka ke nikudon sii eboo enakk juga.",
+          image: "Foto/F8.jpeg",
+          pose: "dinner",
+        },
+        {
+          date: " ",
+          title: "Pizza date",
+          caption:
+            "Ini kita lagi nunggu pizza di acara hari ultah ku hehehe, jujur pizzanya gede banget sii, minumannya juga enak eboo, worth ith lah yaa ebooo.",
+          image: "Foto/F9.jpeg",
+          pose: "umbrella",
+        },
+        {
+          date: "",
+          title: "nge grill di misimuso",
+          caption:
+            "ini jujur aku lupa fotonya kita lagi ngapain yaa eboo, kayaknya ini kita lagi nge grill bareng dehh di misimuso, enak banget di sana dan ini lagi murah murahnya waktu awal kita pertama kali ke sana",
+          image: "Foto/F10.jpeg",
+          pose: "hug",
+        },
+        {
+          date: " ",
+          title: "Makan Bakso di KKN nya ebo",
+          caption:
+            "Ini waktu kita makan bakso yang di deket tempat kkn mu ngga sih?? jujur di sana kita kira awalnya kafe, eh ternyata warung bakso bener bener nggak espek banget wkwkwk.",
+          image: "Foto/F11.jpeg",
+          pose: "bike",
+        },
+        {
+          date: " ",
+          title: "Nongkrong di Kopstu",
+          caption:
+            "Ini sewaktu kita sama sama bolos di kkn, izin pulang ke malang terus ketemuan bareng dehh hehehe, waktu itu kita pergi ke kopstu karena ngga ada tujuan dan bingung mau kemana.",
+          image: "Foto/F12.jpeg",
+          pose: "icecream",
+        },
+        {
+          date: " ",
+          title: "Depot tanjung api",
+          caption:
+            "Ini sewaktu kita makan roti canai yang kayak menara itu eboo, enakk banget sihh rotinya sama kalau ngga salah kita juga mesen mienya yaa, worth ith lahh yaa eboo enakkk.",
+          image: "Foto/F13.jpeg",
+          pose: "stargaze",
+        },
+        {
+          date: " ",
+          title: "Liburan di batu",
+          caption:
+            "Ini waktu aku ngejemput kamu ke rumahmu buat aku ajak liburan bareng, bener bener gugup banget aku ketemu ortumu waktu itu dan akhirnya kita pergi liburan (aku lupa nama tempatnya xixixi). pokoknya kamu takut nyebrang ke jembatan soalnya bawahnya jurang selalu pegangan ke aku, sama lagi kita foto baren di cermin, terus naik perahu di danau.",
+          image: "Foto/F14.jpeg",
+          pose: "wave",
+        },
+        {
+          date: "",
+          title: "Foto pertama kita",
+          caption:
+            "Ini kita pertama kali foto masih malu malu dan nengok kanan kiri takutnya ada temen kita di sekitar sana dulu, takutnya di ceng cengin hehehe, ini kita fotonya makek salah satu website yaa, biar jadinya kayak photobox gitu.",
+          image: "Foto/F15.jpeg",
+          pose: "fireworks",
+        },
+      ];
+
+      const preloadedJourneyPhotos = new Map();
+      function preloadJourneyPhotos() {
+        if (preloadedJourneyPhotos.size > 0) return;
+        JOURNEY_DATA.forEach(({ image: source }) => {
+          const preloadedImage = new Image();
+          preloadedImage.decoding = "async";
+          preloadedImage.fetchPriority = "low";
+          preloadedImage.src = source;
+          preloadedJourneyPhotos.set(source, preloadedImage);
+        });
+      }
+
+      /* =====================================================
+           2. HELPER ANIMASI STICKMAN ROMANTIS (15 KEGIATAN)
+           ===================================================== */
+      function getStickmanSVG(pose) {
+        const heart = `<path class="floating-heart" d="M36 14 C36 10, 31 10, 31 14 C31 17, 36 21, 36 21 C36 21, 41 17, 41 14 C41 10, 36 10, 36 14 Z" fill="#fb7185"/>`;
+        const leftExpression =
+          pose === "argument"
+            ? `<path d="M21 31 Q24 28 27 31" stroke="#713f2b" stroke-width="1.2" fill="none" stroke-linecap="round"/>`
+            : `<path d="M22 30 Q24 32 26 30" stroke="#713f2b" stroke-width="1.2" fill="none" stroke-linecap="round"/>`;
+        const rightExpression =
+          pose === "argument"
+            ? `<path d="M45 31 Q48 28 51 31" stroke="#713f2b" stroke-width="1.2" fill="none" stroke-linecap="round"/>`
+            : `<path d="M46 30 Q48 32 50 30" stroke="#713f2b" stroke-width="1.2" fill="none" stroke-linecap="round"/>`;
+        const basePeople = `
+                <circle cx="24" cy="28" r="5.5" stroke="#c87943" stroke-width="1.8" fill="#f3c99e"/>
+                <path d="M18.5 27 Q19 21.5 24 22 Q29 22 29.5 27 Q26 24.5 22 25.5 Z" fill="#422b25"/>
+                <circle cx="22" cy="27.5" r="0.8" fill="#2b1609"/>
+                <circle cx="26" cy="27.5" r="0.8" fill="#2b1609"/>
+                ${leftExpression}
+                <line x1="24" y1="33.5" x2="24" y2="51" stroke="#fde68a" stroke-width="2.4" stroke-linecap="round"/>
+                <line x1="24" y1="51" x2="18" y2="66" stroke="#fde68a" stroke-width="2.4" stroke-linecap="round"/>
+                <line x1="24" y1="51" x2="30" y2="66" stroke="#fde68a" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="48" cy="28" r="5.5" stroke="#bd655c" stroke-width="1.8" fill="#e9b29a"/>
+                <path d="M42.5 27 Q43 21.5 48 22 Q53 22 53.5 27 Q50 24.5 46 25.5 Z" fill="#38272b"/>
+                <circle cx="46" cy="27.5" r="0.8" fill="#2b1609"/>
+                <circle cx="50" cy="27.5" r="0.8" fill="#2b1609"/>
+                ${rightExpression}
+                <line x1="48" y1="33.5" x2="48" y2="51" stroke="#fb7185" stroke-width="2.4" stroke-linecap="round"/>
+                <line x1="48" y1="51" x2="42" y2="66" stroke="#fb7185" stroke-width="2.4" stroke-linecap="round"/>
+                <line x1="48" y1="51" x2="54" y2="66" stroke="#fb7185" stroke-width="2.4" stroke-linecap="round"/>
+            `;
+
+        if (pose === "dinner") {
+          return `<svg viewBox="0 0 72 72" class="w-20 h-20 stickman-bob">${heart}
+                    <!-- Kaki duduk di kursi (terlihat jelas) -->
+                    <path d="M17 51 L12 65 M17 51 L23 65" stroke="#fde68a" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+                    <path d="M55 51 L49 65 M55 51 L60 65" stroke="#fb7185" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+                    <!-- Badan & kepala -->
+                    <circle cx="17" cy="29" r="5.2" stroke="#c87943" stroke-width="1.8" fill="#f3c99e"/>
+                    <circle cx="15.5" cy="28" r="0.7" fill="#2b1609"/><circle cx="18.5" cy="28" r="0.7" fill="#2b1609"/>
+                    <path d="M15.5 31 Q17 32.8 18.5 31" stroke="#713f2b" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+                    <line x1="17" y1="34.5" x2="17" y2="51" stroke="#fde68a" stroke-width="2.3" stroke-linecap="round"/>
+                    <line x1="17" y1="42" x2="27" y2="46" stroke="#fde68a" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="17" y1="51" x2="12" y2="65" stroke="#fde68a" stroke-width="2.3" stroke-linecap="round"/>
+                    <circle cx="55" cy="29" r="5.2" stroke="#bd655c" stroke-width="1.8" fill="#e9b29a"/>
+                    <circle cx="53.5" cy="28" r="0.7" fill="#2b1609"/><circle cx="56.5" cy="28" r="0.7" fill="#2b1609"/>
+                    <path d="M53.5 31 Q55 32.8 56.5 31" stroke="#713f2b" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+                    <line x1="55" y1="34.5" x2="55" y2="51" stroke="#fb7185" stroke-width="2.3" stroke-linecap="round"/>
+                    <line x1="55" y1="42" x2="45" y2="46" stroke="#fb7185" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="55" y1="51" x2="60" y2="65" stroke="#fb7185" stroke-width="2.3" stroke-linecap="round"/>
+                    <!-- Meja & Lilin -->
+                    <rect x="23" y="47" width="26" height="4" rx="2" fill="#cbd5e1"/>
+                    <line x1="36" y1="51" x2="36" y2="66" stroke="#94a3b8" stroke-width="2.4"/>
+                    <line x1="29" y1="66" x2="43" y2="66" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round"/>
+                    <rect x="34.5" y="41" width="3" height="6" rx="1" fill="#f8fafc"/>
+                    <ellipse class="candle-flicker" cx="36" cy="38.5" rx="2" ry="3.2" fill="#fbbf24"/>
+                    <path class="steam-rise" d="M29 44 Q28 40 30 37" stroke="rgba(255,255,255,0.65)" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+                    <path class="steam-rise" style="animation-delay:0.6s" d="M43 44 Q42 40 44 37" stroke="rgba(255,255,255,0.65)" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+                </svg>`;
+        }
+        if (pose === "kite") {
+          return `<svg viewBox="0 0 72 72" class="w-20 h-20 stickman-bob">${basePeople}
+                    <line x1="24" y1="40" x2="36" y2="44" stroke="#fde68a" stroke-width="2.4" stroke-linecap="round"/>
+                    <line x1="48" y1="40" x2="42" y2="28" stroke="#fb7185" stroke-width="2.4" stroke-linecap="round"/>
+                    <!-- Benang & Layangan -->
+                    <path d="M42 28 Q50 18 57 12" stroke="rgba(255,255,255,0.65)" stroke-width="1.2" stroke-dasharray="2 2" fill="none"/>
+                    <g class="flower-sway" style="transform-origin: 60px 10px;">
+                        <polygon points="60,4 66,10 60,16 54,10" fill="#fb7185" stroke="#fde68a" stroke-width="1.2"/>
+                        <path d="M60 16 Q63 21 59 25" stroke="#fde68a" stroke-width="1.2" fill="none"/>
+                    </g>
+                </svg>`;
+        }
+        if (pose === "argument") {
+          return `<svg viewBox="0 0 84 72" class="w-20 h-20 stickman-bob">
+                    <ellipse cx="42" cy="68.5" rx="35" ry="2.5" fill="rgba(15,23,42,0.3)"/>
+                    <g class="argument-away">
+                      <path d="M15 38 Q22 34 29 39 L32 55 Q23 60 12 55 Z" fill="#c2415d" stroke="#7f1d3d" stroke-width="1.5"/>
+                      <path d="M18 54 L16 66 M26 55 L28 66" stroke="#7f1d3d" stroke-width="5" stroke-linecap="round"/>
+                      <path d="M18 54 L16 66 M26 55 L28 66" stroke="#fb7185" stroke-width="2.2" stroke-linecap="round"/>
+                      <path d="M12 66 Q15 64 18 67 L18 69 L11 69 Z M25 67 Q28 64 31 67 L32 69 L25 69 Z" fill="#2b1609"/>
+                      <path d="M14 39 Q10 42 14 46 L25 44 M29 39 Q34 42 30 46 L20 44" stroke="#7f1d3d" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M14 39 Q10 42 14 46 L25 44 M29 39 Q34 42 30 46 L20 44" stroke="#fb7185" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                      <circle cx="25" cy="44" r="2" fill="#f3c99e"/>
+                      <circle cx="20" cy="44" r="2" fill="#f3c99e"/>
+                      <path d="M17 15 Q11 16 11 23 L8 27 L12 29 Q13 34 19 34 L24 30 L25 22 Q23 16 17 15 Z" fill="#f3c99e" stroke="#c87943" stroke-width="1.4"/>
+                      <path d="M11 24 Q9 15 18 14 Q27 14 29 22 L27 30 Q26 35 21 36 L22 31 L24 25 Q19 21 14 24 L12 29 Z" fill="#38272b"/>
+                      <path d="M13 38 L20 40 L27 38" stroke="#fda4af" stroke-width="1.2" fill="none"/>
+                      <path d="M14 41 L22 54" stroke="#fda4af" stroke-width="1" opacity="0.8"/>
+                      <path d="M31 13 L34 9 L36 13 L40 12 L38 16 L40 19 L35 18 L32 21 L31 17 L27 15 Z" fill="#fb7185"/>
+                    </g>
+                    <g class="argument-plead">
+                      <path d="M49 40 Q57 35 65 40 L67 55 Q58 59 48 55 Z" fill="#2563a6" stroke="#173b68" stroke-width="1.6"/>
+                      <path d="M52 54 L48 64 L43 67 M62 55 L67 63 L72 64" stroke="#173b68" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M52 54 L48 64 L43 67 M62 55 L67 63 L72 64" stroke="#60a5fa" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M40 67 Q43 64 46 67 L46 69 L39 69 Z M70 64 Q74 63 76 66 L76 68 L70 68 Z" fill="#2b1609"/>
+                      <ellipse cx="57" cy="25" rx="8" ry="9" fill="#e9b29a" stroke="#bd655c" stroke-width="1.5"/>
+                      <path d="M49 24 Q49 14 58 15 Q66 16 65 25 L62 21 Q57 18 51 21 Z" fill="#38272b"/>
+                      <circle cx="53.5" cy="25" r="1" fill="#2b1609"/>
+                      <path d="M51 21 Q53 19 56 21" stroke="#38272b" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+                      <path d="M49 28 L46 30 L50 31" fill="#e9b29a" stroke="#bd655c" stroke-width="1"/>
+                      <ellipse cx="52.5" cy="32" rx="1.4" ry="1.8" fill="#713f2b"/>
+                      <path d="M51 40 Q43 37 37 35 L32 34" stroke="#173b68" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M51 40 Q43 37 37 35 L32 34" stroke="#60a5fa" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M32 34 L29 32 M32 34 L28 34 M32 34 L30 37" stroke="#e9b29a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                      <path d="M63 40 L66 46 L60 48" stroke="#173b68" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M63 40 L66 46 L60 48" stroke="#60a5fa" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                      <circle cx="60" cy="48" r="2" fill="#e9b29a"/>
+                      <path class="argument-offer" d="M32 34 L34 29" stroke="#34d399" stroke-width="1.5" fill="none"/>
+                      <path class="argument-offer" d="M34 28 C31 26 32 23 34 23 C36 23 36 25 34 26 C37 24 39 26 37 28 C36 30 34 29 34 28 Z" fill="#fb7185" stroke="#fde68a" stroke-width="0.8"/>
+                      <path d="M48 20 Q45 17 44 14 M61 13 Q63 10 65 9" stroke="#93c5fd" stroke-width="1.4" stroke-linecap="round"/>
+                    </g>
+                </svg>`;
+        }
+        if (pose === "picnic") {
+          return `<svg viewBox="0 0 72 72" class="w-20 h-20 stickman-bob">${heart}
+                    <rect x="12" y="56" width="48" height="7" rx="3" fill="#f43f5e" opacity="0.55"/>
+                    <circle cx="23" cy="36" r="5" stroke="#c87943" stroke-width="1.8" fill="#f3c99e"/>
+                    <circle cx="21.5" cy="35.5" r="0.7" fill="#2b1609"/><circle cx="24.5" cy="35.5" r="0.7" fill="#2b1609"/>
+                    <path d="M21 38 Q23 39.5 25 38" stroke="#713f2b" stroke-width="1" fill="none" stroke-linecap="round"/>
+                    <line x1="23" y1="41" x2="23" y2="56" stroke="#fde68a" stroke-width="2.3" stroke-linecap="round"/>
+                    <path d="M23 56 L33 58" stroke="#fde68a" stroke-width="2.3" stroke-linecap="round"/>
+                    <path d="M23 43 L16 48 L20 52 M23 43 L30 48 L34 51" stroke="#fde68a" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="16" cy="48" r="1.4" fill="#f3c99e"/><circle cx="34" cy="51" r="1.4" fill="#f3c99e"/>
+                    <path d="M23 56 L17 60 M23 56 L31 60" stroke="#fde68a" stroke-width="2.3" stroke-linecap="round"/>
+                    <circle cx="49" cy="36" r="5" stroke="#bd655c" stroke-width="1.8" fill="#e9b29a"/>
+                    <circle cx="47.5" cy="35.5" r="0.7" fill="#2b1609"/><circle cx="50.5" cy="35.5" r="0.7" fill="#2b1609"/>
+                    <path d="M47 38 Q49 39.5 51 38" stroke="#713f2b" stroke-width="1" fill="none" stroke-linecap="round"/>
+                    <line x1="49" y1="41" x2="49" y2="56" stroke="#fb7185" stroke-width="2.3" stroke-linecap="round"/>
+                    <path d="M49 56 L39 58" stroke="#fb7185" stroke-width="2.3" stroke-linecap="round"/>
+                    <path d="M49 43 L42 48 L38 51 M49 43 L56 48 L52 52" stroke="#fb7185" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="38" cy="51" r="1.4" fill="#e9b29a"/><circle cx="52" cy="52" r="1.4" fill="#e9b29a"/>
+                    <path d="M49 56 L41 60 M49 56 L55 60" stroke="#fb7185" stroke-width="2.3" stroke-linecap="round"/>
+                    <ellipse cx="36" cy="54" rx="6" ry="2.5" fill="#fde68a"/>
+                    <rect x="31" y="48" width="5" height="3" rx="1" fill="#fb923c"/>
+                    <circle cx="39" cy="50" r="2" fill="#fbbf24"/>
+                </svg>`;
+        }
+        if (pose === "umbrella") {
+          return `<svg viewBox="0 0 72 72" class="w-20 h-20 stickman-bob">${basePeople}
+                    <path d="M10 20 Q36 4 62 20 Z" fill="#38bdf8" opacity="0.85"/>
+                    <line x1="36" y1="18" x2="36" y2="42" stroke="#e2e8f0" stroke-width="2"/>
+                    <line x1="24" y1="41" x2="36" y2="42" stroke="#fde68a" stroke-width="2.3" stroke-linecap="round"/>
+                    <line x1="48" y1="41" x2="36" y2="42" stroke="#fb7185" stroke-width="2.3" stroke-linecap="round"/>
+                </svg>`;
+        }
+        if (pose === "hug") {
+          return `<svg viewBox="0 0 72 72" class="w-20 h-20 stickman-bob">${heart}
+                    <circle cx="31" cy="28" r="5.5" stroke="#c87943" stroke-width="1.8" fill="#f3c99e"/>
+                    <circle cx="29" cy="27.5" r="0.8" fill="#2b1609"/><circle cx="33" cy="27.5" r="0.8" fill="#2b1609"/>
+                    <path d="M29 31 Q31 33 33 31" stroke="#713f2b" stroke-width="1" fill="none" stroke-linecap="round"/>
+                    <line x1="31" y1="33.5" x2="31" y2="51" stroke="#fde68a" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M31 51 L24 66 M31 51 L35 66" stroke="#fde68a" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M31 39 L24 35 L21 31 M31 41 Q36 47 43 41" stroke="#fde68a" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="21" cy="31" r="1.4" fill="#f3c99e"/>
+                    <circle cx="41" cy="28" r="5.5" stroke="#bd655c" stroke-width="1.8" fill="#e9b29a"/>
+                    <circle cx="39" cy="27.5" r="0.8" fill="#2b1609"/><circle cx="43" cy="27.5" r="0.8" fill="#2b1609"/>
+                    <path d="M39 31 Q41 33 43 31" stroke="#713f2b" stroke-width="1" fill="none" stroke-linecap="round"/>
+                    <line x1="41" y1="33.5" x2="41" y2="51" stroke="#fb7185" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M41 51 L37 66 M41 51 L48 66" stroke="#fb7185" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M41 39 L48 35 L51 31 M41 42 L48 45" stroke="#fb7185" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="51" cy="31" r="1.4" fill="#e9b29a"/>
+                </svg>`;
+        }
+        if (pose === "bike" || pose === "motorcycle") {
+          return `<svg viewBox="0 0 72 72" class="w-20 h-20 laugh-bounce">${heart}
+                    <circle cx="17" cy="58" r="8" fill="#2b1609" stroke="#94a3b8" stroke-width="2"/>
+                    <circle cx="17" cy="58" r="3" fill="#cbd5e1"/>
+                    <circle cx="56" cy="58" r="8" fill="#2b1609" stroke="#94a3b8" stroke-width="2"/>
+                    <circle cx="56" cy="58" r="3" fill="#cbd5e1"/>
+                    <path d="M17 56 L28 47 L43 48 L56 56 M43 48 L49 39 L58 40 M29 47 L23 42" stroke="#7c2d12" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M17 56 L28 47 L43 48 L56 56 M43 48 L49 39 L58 40" stroke="#fbbf24" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M26 48 Q34 43 43 47 L47 51 L27 51 Z" fill="#fb923c" stroke="#7c2d12" stroke-width="1.5"/>
+                    <path d="M45 39 L52 36 L58 40" stroke="#cbd5e1" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <circle cx="58" cy="40" r="2" fill="#fde68a"/>
+                    <circle cx="30" cy="18" r="5" stroke="#c87943" stroke-width="1.6" fill="#f3c99e"/>
+                    <path d="M25 17 Q26 12 30 13 Q34 13 35 17 Z" fill="#422b25"/>
+                    <circle cx="28.5" cy="18" r="0.7" fill="#2b1609"/><circle cx="31.5" cy="18" r="0.7" fill="#2b1609"/>
+                    <path d="M28.5 20 Q30 21 31.5 20" stroke="#713f2b" stroke-width="0.8" fill="none"/>
+                    <path d="M30 23 L34 39 L28 47 M34 39 L42 47" stroke="#fde68a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M33 29 L43 35 L49 39 M34 30 L27 38 L23 42" stroke="#fde68a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="49" cy="39" r="1.4" fill="#f3c99e"/>
+                    <circle cx="43" cy="16" r="4.8" stroke="#bd655c" stroke-width="1.6" fill="#e9b29a"/>
+                    <path d="M38 15 Q39 10 43 11 Q47 11 48 15 Z" fill="#38272b"/>
+                    <circle cx="41.5" cy="16" r="0.7" fill="#2b1609"/><circle cx="44.5" cy="16" r="0.7" fill="#2b1609"/>
+                    <path d="M41.5 18 Q43 19 44.5 18" stroke="#713f2b" stroke-width="0.8" fill="none"/>
+                    <path d="M43 21 L45 35 L42 45 M45 35 L38 43" stroke="#fb7185" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M44 27 L51 34 L56 36 M44 27 L38 32 L35 37" stroke="#fb7185" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="56" cy="36" r="1.3" fill="#e9b29a"/>
+                </svg>`;
+        }
+        if (pose === "icecream") {
+          return `<svg viewBox="0 0 72 72" class="w-20 h-20 stickman-bob">${heart}${basePeople}
+                    <polygon points="36,49 32,39 40,39" fill="#f59e0b"/>
+                    <circle cx="36" cy="36" r="4.5" fill="#fb7185"/>
+                    <line x1="24" y1="40" x2="34" y2="42" stroke="#fde68a" stroke-width="2.3" stroke-linecap="round"/>
+                    <line x1="48" y1="40" x2="38" y2="42" stroke="#fb7185" stroke-width="2.3" stroke-linecap="round"/>
+                </svg>`;
+        }
+        if (pose === "stargaze") {
+          return `<svg viewBox="0 0 72 72" class="w-20 h-20 stickman-bob">
+                    <circle cx="22" cy="12" r="2.2" fill="#fde68a" class="camera-flash"/>
+                    <circle cx="52" cy="14" r="2.5" fill="#fb7185" class="floating-heart"/>
+                    <circle cx="37" cy="9" r="1.8" fill="#ffffff" class="camera-flash"/>
+                    ${basePeople}
+                    <line x1="24" y1="40" x2="36" y2="45" stroke="#fde68a" stroke-width="2.3" stroke-linecap="round"/>
+                    <line x1="48" y1="40" x2="36" y2="45" stroke="#fb7185" stroke-width="2.3" stroke-linecap="round"/>
+                </svg>`;
+        }
+        if (pose === "fireworks") {
+          return `<svg viewBox="0 0 72 72" class="w-20 h-20 laugh-bounce">
+                    <circle cx="36" cy="13" r="4" fill="#fbbf24" class="floating-heart"/>
+                    <line x1="36" y1="5" x2="36" y2="21" stroke="#fde68a" stroke-width="1.5"/>
+                    <line x1="28" y1="13" x2="44" y2="13" stroke="#fb7185" stroke-width="1.5"/>
+                    ${basePeople}
+                    <line x1="24" y1="39" x2="14" y2="26" stroke="#fde68a" stroke-width="2.3" stroke-linecap="round"/>
+                    <line class="stickman-wave" x1="48" y1="38" x2="60" y2="25" stroke="#fb7185" stroke-width="2.3" stroke-linecap="round"/>
+                </svg>`;
+        }
+        if (pose === "wave") {
+          return `<svg viewBox="0 0 72 72" class="w-20 h-20 stickman-bob">${heart}${basePeople}
+                    <line x1="24" y1="40" x2="36" y2="44" stroke="#fde68a" stroke-width="2.4" stroke-linecap="round"/>
+                    <line x1="48" y1="40" x2="36" y2="44" stroke="#fb7185" stroke-width="2.4" stroke-linecap="round"/>
+                    <line class="stickman-wave" x1="48" y1="38" x2="60" y2="26" stroke="#fb7185" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>`;
+        }
+        if (pose === "flower") {
+          return `<svg viewBox="0 0 72 72" class="w-20 h-20 stickman-bob">${heart}${basePeople}
+                    <line x1="24" y1="40" x2="36" y2="41" stroke="#fde68a" stroke-width="2.4" stroke-linecap="round"/>
+                    <g class="flower-sway">
+                        <line x1="36" y1="46" x2="36" y2="36" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="36" cy="34" r="3.8" fill="#fb7185"/>
+                        <circle cx="36" cy="34" r="1.4" fill="#fde68a"/>
+                    </g>
+                    <line x1="48" y1="40" x2="39" y2="41" stroke="#fb7185" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>`;
+        }
+        if (pose === "camera") {
+          return `<svg viewBox="0 0 72 72" class="w-20 h-20 stickman-bob">${basePeople}
+                    <rect x="44" y="34" width="12" height="8" rx="2" fill="#38bdf8"/>
+                    <circle class="camera-flash" cx="50" cy="36" r="5" fill="#ffffff"/>
+                    <line x1="24" y1="40" x2="36" y2="42" stroke="#fde68a" stroke-width="2.4" stroke-linecap="round"/>
+                    <line x1="48" y1="40" x2="46" y2="38" stroke="#fb7185" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>`;
+        }
+        if (pose === "laugh") {
+          return `<svg viewBox="0 0 72 72" class="w-20 h-20 laugh-bounce">${heart}${basePeople}
+                    <path d="M10 18 L12 22 L16 20" stroke="#fde68a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                    <path d="M62 18 L60 22 L56 20" stroke="#fb7185" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                    <line x1="24" y1="40" x2="36" y2="44" stroke="#fde68a" stroke-width="2.4" stroke-linecap="round"/>
+                    <line x1="48" y1="40" x2="36" y2="44" stroke="#fb7185" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>`;
+        }
+        return `<svg viewBox="0 0 72 72" class="w-20 h-20 stickman-bob">${heart}${basePeople}
+                <line x1="24" y1="40" x2="36" y2="45" stroke="#fde68a" stroke-width="2.4" stroke-linecap="round"/>
+                <line x1="48" y1="40" x2="36" y2="45" stroke="#fb7185" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>`;
+      }
+
+      function renderActivityScenes(points, cols, wrapperRect) {
+        const sceneLayer = document.getElementById("activity-scenes");
+        const scenePoses = [
+          "picnic",
+          "kite",
+          "motorcycle",
+          "argument",
+          "dinner",
+          "hug",
+          "wave",
+        ];
+        sceneLayer.innerHTML = "";
+
+        let sceneIndex = 0;
+        for (let index = cols; index < points.length; index += cols) {
+          if (cols === 1 && index % 3 !== 0) continue;
+
+          const previous = points[index - 1];
+          const current = points[index];
+          const rowStart = index - cols;
+          const innerPoint = points
+            .slice(rowStart, index)
+            .filter((point) => Math.abs(point.x - previous.x) > 1)
+            .sort(
+              (a, b) => Math.abs(a.x - previous.x) - Math.abs(b.x - previous.x),
+            )[0];
+          const rowIndex = Math.floor(index / cols) - 1;
+          const sceneX =
+            cols === 1
+              ? wrapperRect.width * (rowIndex % 2 === 0 ? 0.84 : 0.16)
+              : innerPoint
+                ? (previous.x + innerPoint.x) / 2
+                : wrapperRect.width / 2;
+          const sceneY = (previous.y + current.y) / 2;
+          const pose = scenePoses[sceneIndex % scenePoses.length];
+          const scene = document.createElement("div");
+          scene.className = "activity-scene";
+          scene.style.left = `${sceneX}px`;
+          scene.style.top = `${sceneY}px`;
+          scene.innerHTML = getStickmanSVG(pose);
+
+          const illustration = scene.querySelector("svg");
+          illustration.classList.remove(
+            "w-20",
+            "h-20",
+            "stickman-bob",
+            "laugh-bounce",
+          );
+          illustration.classList.add("activity-pair");
+          sceneLayer.appendChild(scene);
+          sceneIndex++;
+        }
+      }
+
+      /* =====================================================
+           3. RENDER 15 BINGKAI FOTO (1 BARIS 3 FOTO + RUTE SKETSA)
+           ===================================================== */
+      let trainAnimFrame = null;
+      let isTrainPaused = true;
+      let hasTrainStarted = false;
+      let orderedStationElements = [];
+      let trackPathEl = null;
+      let trackTotalLength = 0;
+      let stationEntryDistance = 0;
+      let stationDistances = [];
+      let trainCarElements = [];
+      let collectedStationCount = 0;
+      let pendingStationIndex = null;
+      let isStationPopupOpen = false;
+      let isJourneyComplete = false;
+      let trainProgress = 0; // 0 -> 1 sepanjang rel
+      let lastFrameTime = 0;
+      let activeStationIndex = -1;
+      const photoPopup = document.getElementById("photo-popup");
+      const photoPopupImage = document.getElementById("photo-popup-image");
+      const photoPopupImageFrame = document.getElementById(
+        "photo-popup-image-frame",
+      );
+      let photoPopupImageRequest = 0;
+
+      function getTrackColumnCount() {
+        return window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1;
+      }
+
+      function positionStationCards() {
+        const cols = getTrackColumnCount();
+        orderedStationElements.forEach((el, index) => {
+          const row = Math.floor(index / cols);
+          const column = index % cols;
+          el.style.gridColumnStart = String(
+            row % 2 === 0 ? column + 1 : cols - column,
+          );
+          el.style.gridRowStart = String(row + 1);
+        });
+      }
+
+      function openStationPopup(index) {
+        const item = JOURNEY_DATA[index];
+        pendingStationIndex = index;
+        isStationPopupOpen = true;
+        const requestId = ++photoPopupImageRequest;
+        photoPopupImageFrame.dataset.imageState = "loading";
+        photoPopupImage.alt = item.title;
+        photoPopupImage.src = item.image;
+        document.getElementById("photo-popup-date").textContent = item.date;
+        document.getElementById("photo-popup-title").textContent = item.title;
+        document.getElementById("photo-popup-caption").textContent =
+          item.caption;
+        photoPopup.showModal();
+        photoPopupImage.decode().then(
+          () => {
+            if (requestId === photoPopupImageRequest) {
+              photoPopupImageFrame.dataset.imageState = "ready";
+            }
+          },
+          () => {
+            if (requestId === photoPopupImageRequest) {
+              photoPopupImageFrame.dataset.imageState = "error";
+            }
+          },
+        );
+      }
+
+      function completeCurrentStation() {
+        if (pendingStationIndex === null) return;
+        addWagonForStation(pendingStationIndex);
+        collectedStationCount++;
+        pendingStationIndex = null;
+        isStationPopupOpen = false;
+        updateTrainCars();
+        startAutoTrain();
+      }
+
+      document
+        .getElementById("close-photo-popup")
+        .addEventListener("click", () => photoPopup.close());
+      photoPopup.addEventListener("close", completeCurrentStation);
+      photoPopup.addEventListener("click", (event) => {
+        if (event.target === photoPopup) photoPopup.close();
+      });
+
+      function renderFrames() {
+        stopFireworks();
+        preloadJourneyPhotos();
+        const container = document.getElementById("frames-container");
+        let html = "";
+
+        // Setiap stasiun memakai gambar latar yang sama sampai dikunjungi kereta.
+        JOURNEY_DATA.forEach((_, index) => {
+          html += `
+                    <article
+                      data-station="${index + 1}"
+                      class="station-item photo-card relative aspect-square w-28 overflow-hidden rounded-3xl border border-white/15 bg-cover bg-center shadow-xl transition-all duration-500 sm:w-36"
+                      role="img"
+                      aria-label="Stasiun kenangan ${index + 1}"
+                      style="background-image: url('Ba.jpeg')"
+                    ></article>
+                `;
+        });
+
+        container.innerHTML = html;
+
+        orderedStationElements = Array.from(
+          container.querySelectorAll(".station-item"),
+        );
+        positionStationCards();
+        document
+          .querySelectorAll(".train-car.wagon")
+          .forEach((wagon) => wagon.remove());
+        trainCarElements = [document.getElementById("train-car-0")];
+        collectedStationCount = 0;
+        pendingStationIndex = null;
+        isStationPopupOpen = false;
+        isJourneyComplete = false;
+        isTrainPaused = true;
+        hasTrainStarted = false;
+        trainProgress = 0;
+        const trainToggleButton = document.getElementById("btn-toggle-train");
+        trainToggleButton.disabled = false;
+        document.getElementById("train-toggle-icon").textContent = "▶";
+        document.getElementById("train-toggle-label").textContent =
+          "Jalankan Kereta";
+        orderedStationElements.forEach((el) =>
+          el.classList.remove("station-collected"),
+        );
+        document
+          .getElementById("station-end-2027")
+          .classList.remove("arrival-complete");
+        document
+          .getElementById("station-building-2027")
+          .classList.remove("hidden");
+        const chapter = document.getElementById("locked-chapter-2027");
+        chapter.classList.add("hidden");
+        chapter.classList.remove("is-revealed");
+
+        setTimeout(() => {
+          drawSketchTrack();
+        }, 180);
+      }
+
+      function highlightStation(idx) {
+        if (activeStationIndex === idx) return;
+        activeStationIndex = idx;
+        orderedStationElements.forEach((el, i) => {
+          el.classList.toggle("active-station", i === idx);
+        });
+      }
+
+      /* Gambar jalur rel SVG sesuai sketsa & responsif HP / Tablet / Desktop:
+           HP (1 kolom), Tablet (2 kolom), Desktop (3 kolom) */
+      function drawSketchTrack() {
+        const wrapper = document.getElementById("track-wrapper");
+        const svg = document.getElementById("zigzag-track-svg");
+        const startEl = document.getElementById("station-start-2026");
+        const endEl = document.getElementById("station-end-2027");
+        if (!wrapper || !svg || orderedStationElements.length === 0) return;
+
+        const wrapperRect = wrapper.getBoundingClientRect();
+        svg.setAttribute(
+          "viewBox",
+          `0 0 ${wrapperRect.width} ${wrapperRect.height}`,
+        );
+
+        const startEntrance = startEl.querySelector(".station-arch");
+        const startRect = startEntrance.getBoundingClientRect();
+        const startPt = {
+          x: startRect.left - wrapperRect.left + startRect.width / 2,
+          y: startRect.top - wrapperRect.top + startRect.height / 2,
+        };
+
+        const entranceEl = endEl.querySelector(".station-arch-2027");
+        const entranceRect = entranceEl.getBoundingClientRect();
+        const endPt = {
+          x: entranceRect.left - wrapperRect.left + entranceRect.width / 2,
+          y: entranceRect.top - wrapperRect.top + entranceRect.height / 2,
+        };
+
+        const points = orderedStationElements.map((el) => {
+          const rect = el.getBoundingClientRect();
+          return {
+            x: rect.left - wrapperRect.left + rect.width / 2,
+            y: rect.top - wrapperRect.top + rect.height / 2,
+          };
+        });
+
+        const cols = getTrackColumnCount();
+        renderActivityScenes(points, cols, wrapperRect);
+
+        // Bangun path SVG: kurva dari Stasiun 2026 -> Foto 1
+        let d = `M ${startPt.x} ${startPt.y} Q ${startPt.x} ${points[0].y - 30}, ${points[0].x} ${points[0].y}`;
+
+        for (let i = 1; i < points.length; i++) {
+          const prev = points[i - 1];
+          const curr = points[i];
+
+          if (i % cols === 0) {
+            const row = Math.floor(i / cols);
+            const direction = row % 2 === 1 ? 1 : -1;
+            const bendX = Math.min(24, wrapperRect.width * 0.025) * direction;
+            d += ` C ${prev.x + bendX} ${prev.y}, ${curr.x + bendX} ${curr.y}, ${curr.x} ${curr.y}`;
+          } else {
+            d += ` L ${curr.x} ${curr.y}`;
+          }
+        }
+
+        // Tikungan terakhir membulatkan jalur masuk ke pintu stasiun.
+        const last = points[points.length - 1];
+        const lastRow = Math.floor((points.length - 1) / cols);
+        const lastDirection = lastRow % 2 === 0 ? 1 : -1;
+        const finalBend = Math.min(60, wrapperRect.width * 0.08);
+        d += ` C ${last.x + finalBend * lastDirection} ${last.y}, ${endPt.x} ${endPt.y - 38}, ${endPt.x} ${endPt.y}`;
+
+        const carGap = window.innerWidth < 768 ? 32 : 48;
+        const travelPath = `${d} L ${endPt.x} ${endPt.y + JOURNEY_DATA.length * carGap}`;
+        svg.innerHTML = `
+                <defs>
+                    <linearGradient id="track-bed-gradient" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#b45309"/>
+                        <stop offset="42%" stop-color="#78350f"/>
+                        <stop offset="100%" stop-color="#2b1609"/>
+                    </linearGradient>
+                    <linearGradient id="track-rail-gradient" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#f8fafc"/>
+                        <stop offset="35%" stop-color="#94a3b8"/>
+                        <stop offset="70%" stop-color="#475569"/>
+                        <stop offset="100%" stop-color="#cbd5e1"/>
+                    </linearGradient>
+                    <linearGradient id="track-tie-gradient" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#fdba74"/>
+                        <stop offset="100%" stop-color="#7c2d12"/>
+                    </linearGradient>
+                </defs>
+                <path id="track-visible-guide" d="${d}" fill="none" stroke="none"/>
+                <path id="train-track-path" d="${travelPath}" fill="none" stroke="none"/>
+            `;
+
+        trackPathEl = document.getElementById("train-track-path");
+        trackTotalLength = trackPathEl ? trackPathEl.getTotalLength() : 0;
+        const visibleTrackPath = document.getElementById("track-visible-guide");
+        stationEntryDistance = visibleTrackPath
+          ? visibleTrackPath.getTotalLength()
+          : 0;
+        if (visibleTrackPath && stationEntryDistance > 0) {
+          svg.insertAdjacentHTML(
+            "beforeend",
+            buildTrackArtwork(visibleTrackPath, stationEntryDistance),
+          );
+        }
+        const pathSamples = sampleTrackPath(trackPathEl, trackTotalLength, 12);
+        stationDistances = points.map((point) =>
+          getPathDistanceForPoint(point, pathSamples),
+        );
+        updateTrainCars();
+      }
+
+      function getTrackNormal(path, distance, totalLength) {
+        const before = path.getPointAtLength(Math.max(0, distance - 1));
+        const after = path.getPointAtLength(
+          Math.min(totalLength, distance + 1),
+        );
+        const dx = after.x - before.x;
+        const dy = after.y - before.y;
+        const length = Math.hypot(dx, dy) || 1;
+        return { x: -dy / length, y: dx / length };
+      }
+
+      function sampleTrackPath(path, totalLength, step) {
+        const samples = [];
+        for (let distance = 0; distance < totalLength; distance += step) {
+          const point = path.getPointAtLength(distance);
+          const normal = getTrackNormal(path, distance, totalLength);
+          samples.push({
+            distance,
+            x: point.x,
+            y: point.y,
+            nx: normal.x,
+            ny: normal.y,
+          });
+        }
+        const point = path.getPointAtLength(totalLength);
+        const normal = getTrackNormal(path, totalLength, totalLength);
+        samples.push({
+          distance: totalLength,
+          x: point.x,
+          y: point.y,
+          nx: normal.x,
+          ny: normal.y,
+        });
+        return samples;
+      }
+
+      function offsetTrackPath(samples, offset) {
+        let d = "";
+        samples.forEach((point, index) => {
+          const x = point.x + point.nx * offset;
+          const y = point.y + point.ny * offset;
+          d += `${index === 0 ? "M" : "L"} ${x.toFixed(2)} ${y.toFixed(2)} `;
+        });
+        return d;
+      }
+
+      function buildTrackArtwork(path, totalLength) {
+        const ties = [];
+        const samples = sampleTrackPath(path, totalLength, 8);
+        const tieStride = 4;
+        samples.forEach((point, index) => {
+          if (index % tieStride !== 0 && index !== samples.length - 1) return;
+          const halfWidth = 15;
+          const x1 = point.x - point.nx * halfWidth;
+          const y1 = point.y - point.ny * halfWidth;
+          const x2 = point.x + point.nx * halfWidth;
+          const y2 = point.y + point.ny * halfWidth;
+          ties.push(
+            `<line x1="${x1.toFixed(2)}" y1="${y1.toFixed(2)}" x2="${x2.toFixed(2)}" y2="${y2.toFixed(2)}" stroke="#2b1609" stroke-width="9" stroke-linecap="round"/>`,
+          );
+          ties.push(
+            `<line x1="${x1.toFixed(2)}" y1="${y1.toFixed(2)}" x2="${x2.toFixed(2)}" y2="${y2.toFixed(2)}" stroke="url(#track-tie-gradient)" stroke-width="6" stroke-linecap="round"/>`,
+          );
+        });
+
+        const rails = [-7, 7].map((offset) => offsetTrackPath(samples, offset));
+        const railLayers = rails
+          .map(
+            (rail) => `
+                <path d="${rail}" fill="none" stroke="#2b1609" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="${rail}" fill="none" stroke="url(#track-rail-gradient)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="${rail}" fill="none" stroke="#f8fafc" stroke-width="1" opacity="0.8" stroke-linecap="round"/>
+            `,
+          )
+          .join("");
+
+        return `
+                <path d="${path.getAttribute("d")}" fill="none" stroke="#1a0d06" stroke-width="38" opacity="0.78" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="${path.getAttribute("d")}" fill="none" stroke="url(#track-bed-gradient)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+                <g>${ties.join("")}</g>
+                <g>${railLayers}</g>
+            `;
+      }
+
+      function getPathDistanceForPoint(target, samples) {
+        let bestDistance = 0;
+        let bestDistanceSquared = Infinity;
+
+        samples.forEach((sample) => {
+          const dx = sample.x - target.x;
+          const dy = sample.y - target.y;
+          const distanceSquared = dx * dx + dy * dy;
+          if (distanceSquared < bestDistanceSquared) {
+            bestDistance = sample.distance;
+            bestDistanceSquared = distanceSquared;
+          }
+        });
+
+        const searchStart = Math.max(0, bestDistance - 12);
+        const searchEnd = Math.min(trackTotalLength, bestDistance + 12);
+        for (let distance = searchStart; distance <= searchEnd; distance += 1) {
+          const point = trackPathEl.getPointAtLength(distance);
+          const dx = point.x - target.x;
+          const dy = point.y - target.y;
+          const distanceSquared = dx * dx + dy * dy;
+          if (distanceSquared < bestDistanceSquared) {
+            bestDistance = distance;
+            bestDistanceSquared = distanceSquared;
+          }
+        }
+        return bestDistance;
+      }
+
+      function addWagonForStation(index) {
+        const item = JOURNEY_DATA[index];
+        const wagon = document.createElement("div");
+        wagon.id = `train-car-${index + 1}`;
+        wagon.className = "train-car wagon has-photo";
+        wagon.title = `Gerbong ${index + 1} — ${item.title}`;
+        wagon.setAttribute("aria-label", wagon.title);
+        wagon.style.backgroundImage = `linear-gradient(rgba(15, 23, 42, 0.25), rgba(15, 23, 42, 0.25)), url("${item.image}")`;
+        wagon.innerHTML =
+          '<div class="train-windows"><span></span><span></span><span></span></div><div class="train-wheels"><span></span><span></span></div>';
+        document.getElementById("track-wrapper").appendChild(wagon);
+        trainCarElements.push(wagon);
+        orderedStationElements[index].classList.add("station-collected");
+      }
+
+      /* Posisikan lokomotif dan gerbong yang sudah terkumpul sepanjang jalur */
+      function updateTrainCars() {
+        if (!trackPathEl || trackTotalLength <= 0) return;
+
+        const isMobile = window.innerWidth < 768;
+        const carGap = isMobile ? 32 : 48; // jarak antar gerbong responsif
+        let headDist = trainProgress * trackTotalLength;
+
+        if (
+          !isStationPopupOpen &&
+          collectedStationCount < stationDistances.length &&
+          headDist >= stationDistances[collectedStationCount]
+        ) {
+          trainProgress =
+            stationDistances[collectedStationCount] / trackTotalLength;
+          headDist = trainProgress * trackTotalLength;
+          openStationPopup(collectedStationCount);
+        }
+
+        trainCarElements.forEach((carEl, i) => {
+          const dist = headDist - i * carGap;
+          if (
+            !hasTrainStarted ||
+            dist < 0 ||
+            dist > trackTotalLength ||
+            dist >= stationEntryDistance
+          ) {
+            carEl.style.opacity = "0";
+            return;
+          }
+          carEl.style.opacity = "1";
+
+          const pt = trackPathEl.getPointAtLength(dist);
+          const ptAhead = trackPathEl.getPointAtLength(
+            Math.min(trackTotalLength, dist + 6),
+          );
+          const angle =
+            Math.atan2(ptAhead.y - pt.y, ptAhead.x - pt.x) * (180 / Math.PI);
+
+          carEl.style.left = `${pt.x}px`;
+          carEl.style.top = `${pt.y}px`;
+          carEl.style.transform = `translate(-50%, -50%) perspective(240px) rotateX(18deg) rotate(${angle}deg)`;
+        });
+
+        let activeIdx = -1;
+        while (
+          activeIdx + 1 < stationDistances.length &&
+          headDist >= stationDistances[activeIdx + 1]
+        ) {
+          activeIdx++;
+        }
+        if (trainProgress >= 1) activeIdx = JOURNEY_DATA.length;
+        highlightStation(activeIdx);
+
+        if (!hasTrainStarted) return;
+
+        const wrapperRect = document
+          .getElementById("track-wrapper")
+          .getBoundingClientRect();
+        const cameraDistance = Math.min(
+          headDist,
+          Math.max(0, stationEntryDistance - 20),
+        );
+        const locomotivePoint = trackPathEl.getPointAtLength(cameraDistance);
+        const targetScrollTop =
+          window.scrollY +
+          wrapperRect.top +
+          locomotivePoint.y -
+          window.innerHeight * 0.55;
+        window.scrollTo(0, Math.max(0, targetScrollTop));
+      }
+
+      function revealDestinationChapter() {
+        if (isJourneyComplete) return;
+        isJourneyComplete = true;
+        const trainToggleButton = document.getElementById("btn-toggle-train");
+        document.getElementById("train-toggle-icon").textContent = "✓";
+        document.getElementById("train-toggle-label").textContent =
+          "Sampai Tujuan";
+        trainToggleButton.disabled = true;
+
+        const stationEnd = document.getElementById("station-end-2027");
+        const stationBuilding = document.getElementById(
+          "station-building-2027",
+        );
+        const chapter = document.getElementById("locked-chapter-2027");
+        stationEnd.classList.add("arrival-complete");
+
+        setTimeout(() => {
+          stationBuilding.classList.add("hidden");
+          chapter.classList.remove("hidden");
+          requestAnimationFrame(() => chapter.classList.add("is-revealed"));
+          chapter.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 850);
+      }
+
+      function animateTrainLoop(timestamp) {
+        if (isTrainPaused || isStationPopupOpen || isJourneyComplete) {
+          trainAnimFrame = null;
+          lastFrameTime = 0;
+          return;
+        }
+        if (!lastFrameTime) lastFrameTime = timestamp;
+        const dt = (timestamp - lastFrameTime) / 1000;
+        lastFrameTime = timestamp;
+
+        if (trackTotalLength > 0) {
+          const speedPxPerSec = 55;
+          trainProgress += (speedPxPerSec * dt) / trackTotalLength;
+          if (trainProgress >= 1) {
+            trainProgress = 1;
+            updateTrainCars();
+            revealDestinationChapter();
+            return;
+          }
+          updateTrainCars();
+        }
+
+        trainAnimFrame = requestAnimationFrame(animateTrainLoop);
+      }
+
+      function startAutoTrain() {
+        if (trainAnimFrame) cancelAnimationFrame(trainAnimFrame);
+        trainAnimFrame = null;
+        if (isTrainPaused || isStationPopupOpen || isJourneyComplete) return;
+        lastFrameTime = 0;
+        trainAnimFrame = requestAnimationFrame(animateTrainLoop);
+      }
+
+      document
+        .getElementById("btn-toggle-train")
+        .addEventListener("click", () => {
+          if (isJourneyComplete) return;
+          isTrainPaused = !isTrainPaused;
+          if (!isTrainPaused) {
+            hasTrainStarted = true;
+            if (!isPlaying) startBackgroundMusic();
+          }
+          document.getElementById("train-toggle-icon").textContent =
+            isTrainPaused ? "▶" : "Ⅱ";
+          document.getElementById("train-toggle-label").textContent =
+            isTrainPaused ? "Jalankan Kereta" : "Jeda Kereta";
+          if (isTrainPaused) {
+            if (trainAnimFrame) cancelAnimationFrame(trainAnimFrame);
+            trainAnimFrame = null;
+            lastFrameTime = 0;
+          } else {
+            startAutoTrain();
+          }
+        });
+
+      window.addEventListener("resize", () => {
+        if (orderedStationElements.length > 0) {
+          positionStationCards();
+          drawSketchTrack();
+        }
+      });
+
+      /* =====================================================
+           5. ENGINE KEMBANG API MERIAH (Roket + Trail + Sparkle)
+           ===================================================== */
+      const fwCanvas = document.getElementById("fireworks-canvas");
+      const fwCtx = fwCanvas.getContext("2d");
+      let particles = [];
+      let rockets = [];
+      let fwAnimationId = null;
+      const fireworksIntervals = new Set();
+      const fireworksTimeouts = new Set();
+      let fireworkAudioContext = null;
+      let fireworkNoiseBuffer = null;
+
+      function unlockFireworkAudio() {
+        const AudioContextConstructor =
+          window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextConstructor) {
+          showToast("Browser ini tidak mendukung efek suara kembang api.");
+          return;
+        }
+
+        if (!fireworkAudioContext) {
+          fireworkAudioContext = new AudioContextConstructor();
+          const sampleCount = Math.ceil(fireworkAudioContext.sampleRate * 0.6);
+          fireworkNoiseBuffer = fireworkAudioContext.createBuffer(
+            1,
+            sampleCount,
+            fireworkAudioContext.sampleRate,
+          );
+          const noiseSamples = fireworkNoiseBuffer.getChannelData(0);
+          for (let i = 0; i < sampleCount; i++) {
+            noiseSamples[i] = Math.random() * 2 - 1;
+          }
+        }
+
+        if (fireworkAudioContext.state === "suspended") {
+          fireworkAudioContext.resume().catch(() => {
+            showToast("Efek suara kembang api tidak dapat diaktifkan.");
+          });
+        }
+      }
+
+      function playFireworkExplosion(x) {
+        if (
+          !fireworkAudioContext ||
+          fireworkAudioContext.state !== "running" ||
+          !fireworkNoiseBuffer
+        )
+          return;
+
+        const now = fireworkAudioContext.currentTime;
+        const panner = fireworkAudioContext.createStereoPanner();
+        panner.pan.setValueAtTime(
+          Math.max(-1, Math.min(1, (x / fwCanvas.width) * 2 - 1)),
+          now,
+        );
+        panner.connect(fireworkAudioContext.destination);
+
+        const boom = fireworkAudioContext.createOscillator();
+        const boomGain = fireworkAudioContext.createGain();
+        boom.type = "sine";
+        boom.frequency.setValueAtTime(135, now);
+        boom.frequency.exponentialRampToValueAtTime(38, now + 0.38);
+        boomGain.gain.setValueAtTime(0.0001, now);
+        boomGain.gain.exponentialRampToValueAtTime(0.34, now + 0.014);
+        boomGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+        boom.connect(boomGain);
+        boomGain.connect(panner);
+        boom.start(now);
+        boom.stop(now + 0.57);
+
+        const crackle = fireworkAudioContext.createBufferSource();
+        const crackleFilter = fireworkAudioContext.createBiquadFilter();
+        const crackleGain = fireworkAudioContext.createGain();
+        crackle.buffer = fireworkNoiseBuffer;
+        crackleFilter.type = "lowpass";
+        crackleFilter.frequency.setValueAtTime(3600, now);
+        crackleFilter.frequency.exponentialRampToValueAtTime(550, now + 0.45);
+        crackleGain.gain.setValueAtTime(0.0001, now);
+        crackleGain.gain.exponentialRampToValueAtTime(0.16, now + 0.012);
+        crackleGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.48);
+        crackle.connect(crackleFilter);
+        crackleFilter.connect(crackleGain);
+        crackleGain.connect(panner);
+        crackle.start(now);
+        crackle.stop(now + 0.5);
+      }
+
+      function resizeCanvas() {
+        fwCanvas.width = window.innerWidth;
+        fwCanvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+
+      function stopFireworks() {
+        fireworksIntervals.forEach((interval) => clearInterval(interval));
+        fireworksIntervals.clear();
+        fireworksTimeouts.forEach((timeout) => clearTimeout(timeout));
+        fireworksTimeouts.clear();
+        if (fwAnimationId) cancelAnimationFrame(fwAnimationId);
+        fwAnimationId = null;
+        particles = [];
+        rockets = [];
+        fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+      }
+
+      function scheduleFireworkLaunch(delay) {
+        const timeout = setTimeout(() => {
+          fireworksTimeouts.delete(timeout);
+          launchRocket();
+        }, delay);
+        fireworksTimeouts.add(timeout);
+      }
+
+      function launchRocket() {
+        if (!mainContentEl.classList.contains("hidden")) return;
+        const x = Math.random() * fwCanvas.width * 0.8 + fwCanvas.width * 0.1;
+        const targetY =
+          Math.random() * fwCanvas.height * 0.4 + fwCanvas.height * 0.08;
+        const colors = [
+          "#fbbf24",
+          "#fb7185",
+          "#38bdf8",
+          "#fde68a",
+          "#f472b6",
+          "#a78bfa",
+          "#34d399",
+          "#ffffff",
+        ];
+        rockets.push({
+          x,
+          y: fwCanvas.height,
+          targetY,
+          vy: -(Math.random() * 4 + 9.5),
+          color: colors[Math.floor(Math.random() * colors.length)],
+        });
+        if (!fwAnimationId) animateFireworks();
+      }
+
+      function createFireworkBurst(x, y, baseColor) {
+        playFireworkExplosion(x);
+        const colors = [baseColor, "#ffffff", "#fde68a", "#fb7185"];
+        const count = 48;
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 6.5 + 1.5;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            size: Math.random() * 2.8 + 1.1,
+            decay: Math.random() * 0.014 + 0.008,
+          });
+        }
+      }
+
+      function animateFireworks() {
+        fwCtx.globalCompositeOperation = "destination-out";
+        fwCtx.fillStyle = "rgba(0, 0, 0, 0.18)";
+        fwCtx.fillRect(0, 0, fwCanvas.width, fwCanvas.height);
+        fwCtx.globalCompositeOperation = "source-over";
+
+        // Update roket meluncur
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          const r = rockets[i];
+          r.y += r.vy;
+          fwCtx.fillStyle = r.color;
+          fwCtx.beginPath();
+          fwCtx.arc(r.x, r.y, 2.8, 0, Math.PI * 2);
+          fwCtx.fill();
+
+          if (r.y <= r.targetY) {
+            createFireworkBurst(r.x, r.y, r.color);
+            rockets.splice(i, 1);
+          }
+        }
+
+        // Update partikel ledakan
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.055; // gravitasi lembut
+          p.vx *= 0.985;
+          p.alpha -= p.decay;
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+          } else {
+            fwCtx.globalAlpha = p.alpha;
+            fwCtx.fillStyle = p.color;
+            fwCtx.beginPath();
+            fwCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            fwCtx.fill();
+          }
+        }
+        fwCtx.globalAlpha = 1;
+
+        if (particles.length > 0 || rockets.length > 0) {
+          fwAnimationId = requestAnimationFrame(animateFireworks);
+        } else {
+          fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+          fwAnimationId = null;
+        }
+      }
+
+      function triggerFireworksShow(durationMs = 7000) {
+        const endTime = Date.now() + durationMs;
+        // Tembakan pembuka bertubi-tubi
+        launchRocket();
+        scheduleFireworkLaunch(180);
+        scheduleFireworkLaunch(360);
+
+        const interval = setInterval(() => {
+          if (
+            Date.now() > endTime ||
+            !mainContentEl.classList.contains("hidden")
+          ) {
+            clearInterval(interval);
+            fireworksIntervals.delete(interval);
+            return;
+          }
+          launchRocket();
+          if (Math.random() > 0.45) {
+            scheduleFireworkLaunch(150);
+          }
+        }, 520);
+        fireworksIntervals.add(interval);
+      }
+
+      /* =====================================================
+           6. LOGIKA COUNTDOWN 2027 & WELCOME BURST (2026 -> 2027)
+           ===================================================== */
+      const TARGET_DATE = new Date("2027-01-01T00:00:00+07:00").getTime();
+      const gateEl = document.getElementById("countdown-gate");
+      const welcomeBurstEl = document.getElementById("welcome-burst");
+      const mainContentEl = document.getElementById("main-content");
+      const yearFlipSlot = document.getElementById("year-flip-slot");
+      const countdownOpenButton = document.getElementById(
+        "btn-open-after-countdown",
+      );
+
+      function openMainContent(withBurst = true) {
+        if (Date.now() < TARGET_DATE) return;
+
+        gateEl.classList.add("opacity-0", "pointer-events-none");
+        setTimeout(() => {
+          gateEl.classList.add("hidden");
+        }, 600);
+
+        if (withBurst) {
+          document.body.classList.add("welcome-background-active");
+          welcomeBurstEl.classList.remove("hidden");
+          welcomeBurstEl.classList.add("flex");
+          yearFlipSlot.classList.remove("year-switched");
+
+          // Picu kembang api super meriah
+          triggerFireworksShow(5000);
+
+          // Ubah angka 6 -> 7 setelah 900ms agar terlihat dramatis
+          setTimeout(() => {
+            yearFlipSlot.classList.add("year-switched");
+          }, 900);
+        } else {
+          document.body.classList.remove("welcome-background-active");
+          mainContentEl.classList.remove("hidden");
+          renderFrames();
+        }
+      }
+
+      document
+        .getElementById("btn-enter-journey")
+        .addEventListener("click", () => {
+          if (Date.now() < TARGET_DATE) return;
+
+          unlockFireworkAudio();
+          document.body.classList.remove("welcome-background-active");
+          welcomeBurstEl.classList.add("opacity-0");
+          setTimeout(() => {
+            welcomeBurstEl.classList.add("hidden");
+            welcomeBurstEl.classList.remove("flex");
+            mainContentEl.classList.remove("hidden");
+            renderFrames();
+          }, 500);
+        });
+
+      countdownOpenButton.addEventListener("click", () => {
+        if (Date.now() < TARGET_DATE) return;
+
+        unlockFireworkAudio();
+        openMainContent(true);
+      });
+
+      // Kembang api latar belakang berlanjut otomatis (ambient)
+      setInterval(() => {
+        if (
+          !gateEl.classList.contains("hidden") ||
+          !mainContentEl.classList.contains("hidden")
+        )
+          return;
+        launchRocket();
+      }, 5500);
+
+      // Update Countdown setiap detik
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = TARGET_DATE - now;
+        countdownOpenButton.disabled = diff > 0;
+
+        if (diff <= 0) {
+          document.getElementById("cd-days").textContent = "00";
+          document.getElementById("cd-hours").textContent = "00";
+          document.getElementById("cd-minutes").textContent = "00";
+          document.getElementById("cd-seconds").textContent = "00";
+          return false;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("cd-days").textContent = String(days).padStart(
+          2,
+          "0",
+        );
+        document.getElementById("cd-hours").textContent = String(
+          hours,
+        ).padStart(2, "0");
+        document.getElementById("cd-minutes").textContent = String(
+          minutes,
+        ).padStart(2, "0");
+        document.getElementById("cd-seconds").textContent = String(
+          seconds,
+        ).padStart(2, "0");
+        return true;
+      }
+
+      const isBefore2027 = updateCountdown();
+      if (isBefore2027) {
+        const timer = setInterval(() => {
+          if (!updateCountdown()) clearInterval(timer);
+        }, 1000);
+      }
+
+      /* =====================================================
+           7. AUDIO, BINGKAI TERKUNCI & TOAST
+           ===================================================== */
+      const bgMusic = document.getElementById("bg-music");
+      const audioBtn = document.getElementById("btn-audio-toggle");
+      const audioWaves = document.getElementById("audio-waves");
+      const audioMuted = document.getElementById("audio-muted");
+      let isPlaying = false;
+
+      function updateAudioControls(playing) {
+        isPlaying = playing;
+        audioWaves.style.display = playing ? "" : "none";
+        audioMuted.style.display = playing ? "none" : "";
+        audioBtn.setAttribute(
+          "aria-label",
+          playing ? "Jeda musik" : "Putar musik",
+        );
+        audioBtn.title = playing ? "Jeda musik" : "Putar musik";
+      }
+
+      function startBackgroundMusic() {
+        if (!bgMusic.querySelector("source")) {
+          showToast("Tambahkan file MP3 musikmu di tag <audio> ya!");
+          return;
+        }
+        bgMusic
+          .play()
+          .then(() => updateAudioControls(true))
+          .catch(() => {
+            showToast("Musik tidak dapat diputar. Periksa file MP3-nya ya.");
+          });
+      }
+
+      audioBtn.addEventListener("click", () => {
+        if (isPlaying) {
+          bgMusic.pause();
+          updateAudioControls(false);
+        } else {
+          startBackgroundMusic();
+        }
+      });
+
+      // Interaksi Bingkai Terkunci 2027
+      const lockedFrame = document.getElementById("locked-frame");
+      const lockSvg = document.getElementById("lock-icon-svg");
+      const lockedCaption = document.getElementById("locked-caption");
+      const lockMessages = [
+        '"Belum bisa dibuka sekarang, kita jalani 2027 dulu ya!"',
+        '"Sabar ya sayang, foto terbaik kita masih menunggu di depan."',
+        '"Janji kita tetap sama: selalu saling memilih di tahun 2027."',
+      ];
+      let lockClickCount = 0;
+
+      lockedFrame.addEventListener("click", () => {
+        lockSvg.classList.remove("shake-lock");
+        void lockSvg.offsetWidth; // restart animasi
+        lockSvg.classList.add("shake-lock");
+        lockedCaption.textContent =
+          lockMessages[lockClickCount % lockMessages.length];
+        lockClickCount++;
+      });
+
+      // Toast Helper (pengganti alert)
+      function showToast(msg) {
+        const toast = document.getElementById("toast");
+        toast.textContent = msg;
+        toast.classList.remove("opacity-0", "pointer-events-none");
+        setTimeout(() => {
+          toast.classList.add("opacity-0", "pointer-events-none");
+        }, 2600);
+      }
+
+      // Copy Pesan Balasan (gunakan execCommand agar aman di iFrame)
+      document
+        .getElementById("btn-copy-reply")
+        .addEventListener("click", () => {
+          const textToCopy =
+            "Selamat Tahun Baru 2027 juga sayang! Aku sudah lihat semua 15 stasiun kenangan kita. Terima kasih untuk tahun tahun sebelumnya yang indah, dan aku siap untuk tahun 2027 yang lebih seru lagi bareng kamu. Aku sayang kamu! Lovee Youuuuuuuuuuuu!";
+          const tempInput = document.createElement("textarea");
+          tempInput.value = textToCopy;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            document.execCommand("copy");
+            showToast("Pesan balasan berhasil disalin!");
+          } catch (err) {
+            showToast("Gagal menyalin pesan.");
+          }
+          document.body.removeChild(tempInput);
+        });
+    </script>
+  </body>
+</html>
